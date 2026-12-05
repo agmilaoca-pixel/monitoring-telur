@@ -238,7 +238,7 @@
       top: 86px;
       right: 16px;
       bottom: 20px;
-      width: 325px;
+      width: 335px;
       z-index: 20;
       display: flex;
       flex-direction: column;
@@ -279,7 +279,7 @@
       background: var(--bg-card);
       border: 1.5px solid var(--blue-border);
       border-radius: 15px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       flex: 1;
       display: flex;
@@ -288,7 +288,7 @@
     }
     .chart-svg {
       width: 100%;
-      height: 65px;
+      height: 76px;
       overflow: visible;
     }
     .chart-axis {
@@ -297,6 +297,7 @@
       font-size: 10px;
       color: var(--text-sub);
       font-weight: 700;
+      padding-left: 38px;
     }
 
     /* Camera Bottom View Buttons */
@@ -396,7 +397,7 @@
         display: flex;
       }
       .chart-card {
-        min-height: 130px;
+        min-height: 140px;
         flex: none;
       }
       .cam-controls.mobile-hide {
@@ -451,7 +452,7 @@
         <span class="card-title">KEPEKATAN GARAM (TDS)</span>
         <span class="badge-slave">SLAVE 1</span>
       </div>
-      <div class="metric-val" id="tdsValue">16.4 %</div>
+      <div class="metric-val" id="tdsValue">16.400 ppm</div>
       <div class="metric-status">STATUS: Probe TDS 2-Prong Masuk ke Larutan</div>
     </div>
 
@@ -490,10 +491,12 @@
     <div class="chart-card">
       <div class="card-head">
         <span class="card-title">GRAFIK TDS GARAM (SLAVE 1)</span>
-        <span class="badge-slave" id="chartDayLabel1">HARI 7 (%)</span>
+        <span class="badge-slave" id="chartDayLabel1">HARI 1 (ppm)</span>
       </div>
-      <svg class="chart-svg" viewBox="0 0 260 60">
-        <polyline id="polyTds" fill="none" stroke="#0284c7" stroke-width="3" points="10,45 65,38 125,25 185,18 250,22" />
+      <svg class="chart-svg" viewBox="0 0 280 76">
+        <g id="gridTds"></g>
+        <polyline id="polyTds" fill="none" stroke="#0284c7" stroke-width="2.5" points="" />
+        <g id="dotsTds"></g>
       </svg>
       <div class="chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>21:00</span></div>
     </div>
@@ -501,10 +504,12 @@
     <div class="chart-card">
       <div class="card-head">
         <span class="card-title">GRAFIK SUHU LARUTAN DS18B20</span>
-        <span class="badge-slave" id="chartDayLabel2">HARI 7 (°C)</span>
+        <span class="badge-slave" id="chartDayLabel2">HARI 1 (°C)</span>
       </div>
-      <svg class="chart-svg" viewBox="0 0 260 60">
-        <polyline id="polyWater" fill="none" stroke="#0d9488" stroke-width="3" points="10,42 65,40 125,16 185,20 250,24" />
+      <svg class="chart-svg" viewBox="0 0 280 76">
+        <g id="gridWater"></g>
+        <polyline id="polyWater" fill="none" stroke="#0d9488" stroke-width="2.5" points="" />
+        <g id="dotsWater"></g>
       </svg>
       <div class="chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>21:00</span></div>
     </div>
@@ -512,10 +517,12 @@
     <div class="chart-card">
       <div class="card-head">
         <span class="card-title">GRAFIK SUHU RUANG DHT22</span>
-        <span class="badge-slave" id="chartDayLabel3">HARI 7 (°C)</span>
+        <span class="badge-slave" id="chartDayLabel3">HARI 1 (°C)</span>
       </div>
-      <svg class="chart-svg" viewBox="0 0 260 60">
-        <polyline id="polyRoom" fill="none" stroke="#d97706" stroke-width="3" points="10,44 65,42 125,15 185,22 250,30" />
+      <svg class="chart-svg" viewBox="0 0 280 76">
+        <g id="gridRoom"></g>
+        <polyline id="polyRoom" fill="none" stroke="#d97706" stroke-width="2.5" points="" />
+        <g id="dotsRoom"></g>
       </svg>
       <div class="chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>21:00</span></div>
     </div>
@@ -549,7 +556,7 @@
       document.getElementById('mobBtnGrafik').classList.toggle('active', mode === 'grafik');
     }
 
-    // --- 1. SINKRONISASI DATA, WAKTU START 0, & KURVA GRAFIK UNIK PER PENGASINAN ---
+    // --- 1. SINKRONISASI DATA, WAKTU START 0, & KURVA GRAFIK BER-SATUAN PER PENGASINAN ---
     const params = new URLSearchParams(window.location.search);
     const savedBatch = JSON.parse(localStorage.getItem('active_monitoring_batch') || 'null');
     let allBatches = JSON.parse(localStorage.getItem('blueduck_batches_v1') || '[]');
@@ -594,18 +601,65 @@
     }
     updateTopHeaderStatus();
 
-    function buildUniqueChartPoints(dayNum, seed) {
-      const s = (seed % 7) + 1;
-      const y1 = Math.max(12, Math.min(48, 46 - dayNum * 2 - (s % 4) * 2));
-      const y2 = Math.max(12, Math.min(48, 40 - dayNum * 2 + ((s + 1) % 5) * 2));
-      const y3 = Math.max(10, Math.min(46, 28 - dayNum * 1.5 - ((s + 2) % 4) * 2));
-      const y4 = Math.max(10, Math.min(46, 22 - dayNum * 1.2 + ((s + 3) % 4) * 2));
-      const y5 = Math.max(10, Math.min(45, 20 - dayNum * 1.1 - (s % 3) * 2));
-      return {
-        tds: `10,${y1} 65,${y2} 125,${y3} 185,${y4} 250,${y5}`,
-        water: `10,${Math.min(46, y2 + 4)} 65,${Math.min(46, y1 - 2)} 125,${Math.max(12, y4 - 3)} 185,${y3} 250,${Math.min(44, y5 + 5)}`,
-        room: `10,${Math.min(47, y1 + 2)} 65,${y3 + 6} 125,${Math.max(12, y5)} 185,${y2 - 4} 250,${Math.min(45, y4 + 7)}`
-      };
+    function renderChartWithUnits(polyId, gridId, dotsId, values, minVal, maxVal, unit, color) {
+      const leftX = 42, rightX = 270, topY = 12, bottomY = 64;
+      const stepX = (rightX - leftX) / (values.length - 1);
+
+      const midVal = Math.round((minVal + maxVal) / 2);
+      const yLevels = [
+        { val: maxVal, y: topY },
+        { val: midVal, y: (topY + bottomY) / 2 },
+        { val: minVal, y: bottomY }
+      ];
+      document.getElementById(gridId).innerHTML = yLevels.map(lvl => `
+        <line x1="${leftX}" y1="${lvl.y}" x2="${rightX}" y2="${lvl.y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2" />
+        <text x="${leftX - 4}" y="${lvl.y + 3}" text-anchor="end" font-size="7.5" font-weight="700" fill="#64748b">${lvl.val}${unit}</text>
+      `).join('');
+
+      const coords = values.map((v, idx) => {
+        const x = leftX + idx * stepX;
+        const ratio = (v - minVal) / (maxVal - minVal || 1);
+        const y = bottomY - Math.max(0, Math.min(1, ratio)) * (bottomY - topY);
+        return { x, y, v };
+      });
+
+      document.getElementById(polyId).setAttribute('points', coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' '));
+      document.getElementById(dotsId).innerHTML = coords.map(c => `
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3" fill="${color}" />
+        <text x="${c.x.toFixed(1)}" y="${(c.y - 5).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="800" fill="${color}">${c.v}</text>
+      `).join('');
+    }
+
+    function buildUniqueSeries(dayNum, seed) {
+      const s = (seed % 5) + 1;
+      const baseTdsPpm = 14200 + (dayNum * 320) + (s * 150);
+      const tdsVals = [
+        baseTdsPpm,
+        baseTdsPpm + 250,
+        baseTdsPpm + 520,
+        baseTdsPpm + 780,
+        baseTdsPpm + 690
+      ];
+
+      const baseWater = 26.8 + ((s % 3) * 0.2);
+      const waterVals = [
+        Number(baseWater.toFixed(1)),
+        Number((baseWater + 0.4).toFixed(1)),
+        Number((baseWater + 1.5).toFixed(1)),
+        Number((baseWater + 1.2).toFixed(1)),
+        Number((baseWater + 0.7).toFixed(1))
+      ];
+
+      const baseRoom = 27.5 + ((s % 4) * 0.3);
+      const roomVals = [
+        Number(baseRoom.toFixed(1)),
+        Number((baseRoom + 1.8).toFixed(1)),
+        Number((baseRoom + 4.2).toFixed(1)),
+        Number((baseRoom + 3.1).toFixed(1)),
+        Number((baseRoom + 1.4).toFixed(1))
+      ];
+
+      return { tdsVals, waterVals, roomVals };
     }
 
     let unlockedMaxDay = 1;
@@ -636,24 +690,25 @@
       selectedTabDay = dayNum;
       renderDayTabs();
 
-      document.getElementById('chartDayLabel1').innerText = `${batchName} • H${dayNum} (%)`;
+      document.getElementById('chartDayLabel1').innerText = `${batchName} • H${dayNum} (ppm)`;
       document.getElementById('chartDayLabel2').innerText = `${batchName} • H${dayNum} (°C)`;
       document.getElementById('chartDayLabel3').innerText = `${batchName} • H${dayNum} (°C)`;
 
       if (!liveEspConnected) {
         const logForDay = batchLogs[dayNum - 1];
         if (logForDay) {
-          document.getElementById('tdsValue').innerText = `${logForDay.tds} %`;
+          const ppmVal = Math.round(Number(logForDay.tds) * 1000);
+          document.getElementById('tdsValue').innerText = `${ppmVal.toLocaleString('id-ID')} ppm`;
           document.getElementById('waterTempValue').innerText = `${logForDay.waterTemp} °C`;
           document.getElementById('roomTempValue').innerText = `${logForDay.roomTemp} °C`;
           document.getElementById('levelValue').innerText = `${logForDay.level} %`;
         }
       }
 
-      const d = buildUniqueChartPoints(dayNum, batchId);
-      document.getElementById('polyTds').setAttribute('points', d.tds);
-      document.getElementById('polyWater').setAttribute('points', d.water);
-      document.getElementById('polyRoom').setAttribute('points', d.room);
+      const series = buildUniqueSeries(dayNum, batchId);
+      renderChartWithUnits('polyTds', 'gridTds', 'dotsTds', series.tdsVals, 14000, 18500, ' ppm', '#0284c7');
+      renderChartWithUnits('polyWater', 'gridWater', 'dotsWater', series.waterVals, 25, 32, '°C', '#0d9488');
+      renderChartWithUnits('polyRoom', 'gridRoom', 'dotsRoom', series.roomVals, 26, 35, '°C', '#d97706');
     }
 
     function updateTimer() {
@@ -966,8 +1021,12 @@
             const s1 = JSON.parse(payload);
             liveEspConnected = true;
             document.getElementById('mqttText').innerText = 'ESP32 LIVE';
-            if (s1.tds !== undefined) document.getElementById('tdsValue').innerText = `${Number(s1.tds).toFixed(1)} %`;
-            if (s1.waterTemp !== undefined) document.getElementById('waterTempValue').innerText = `${Number(s1.waterTemp).toFixed(1)} °C`;
+            if (s1.tds !== undefined) {
+              document.getElementById('tdsValue').innerText = `${Math.round(Number(s1.tds)).toLocaleString('id-ID')} ppm`;
+            }
+            if (s1.waterTemp !== undefined) {
+              document.getElementById('waterTempValue').innerText = `${Number(s1.waterTemp).toFixed(1)} °C`;
+            }
             if (s1.level !== undefined) {
               const lvl = Math.max(0, Math.min(100, Number(s1.level)));
               document.getElementById('levelValue').innerText = `${lvl.toFixed(0)} %`;
@@ -979,7 +1038,9 @@
             const s2 = JSON.parse(payload);
             liveEspConnected = true;
             document.getElementById('mqttText').innerText = 'ESP32 LIVE';
-            if (s2.roomTemp !== undefined) document.getElementById('roomTempValue').innerText = `${Number(s2.roomTemp).toFixed(1)} °C`;
+            if (s2.roomTemp !== undefined) {
+              document.getElementById('roomTempValue').innerText = `${Number(s2.roomTemp).toFixed(1)} °C`;
+            }
             if (s2.humidity !== undefined) {
               currentHumidity = Number(s2.humidity).toFixed(1);
               applyLampVisual(lampOn);
