@@ -238,7 +238,7 @@
       top: 86px;
       right: 16px;
       bottom: 20px;
-      width: 335px;
+      width: 340px;
       z-index: 20;
       display: flex;
       flex-direction: column;
@@ -288,16 +288,17 @@
     }
     .chart-svg {
       width: 100%;
-      height: 76px;
+      height: 78px;
       overflow: visible;
     }
     .chart-axis {
       display: flex;
       justify-content: space-between;
       font-size: 10px;
-      color: var(--text-sub);
-      font-weight: 700;
-      padding-left: 38px;
+      color: #334155;
+      font-weight: 800;
+      padding-left: 42px;
+      padding-right: 4px;
     }
 
     /* Camera Bottom View Buttons */
@@ -397,7 +398,7 @@
         display: flex;
       }
       .chart-card {
-        min-height: 140px;
+        min-height: 145px;
         flex: none;
       }
       .cam-controls.mobile-hide {
@@ -493,7 +494,7 @@
         <span class="card-title">GRAFIK TDS GARAM (SLAVE 1)</span>
         <span class="badge-slave" id="chartDayLabel1">HARI 1 (ppm)</span>
       </div>
-      <svg class="chart-svg" viewBox="0 0 280 76">
+      <svg class="chart-svg" viewBox="0 0 285 78">
         <g id="gridTds"></g>
         <polyline id="polyTds" fill="none" stroke="#0284c7" stroke-width="2.5" points="" />
         <g id="dotsTds"></g>
@@ -506,7 +507,7 @@
         <span class="card-title">GRAFIK SUHU LARUTAN DS18B20</span>
         <span class="badge-slave" id="chartDayLabel2">HARI 1 (°C)</span>
       </div>
-      <svg class="chart-svg" viewBox="0 0 280 76">
+      <svg class="chart-svg" viewBox="0 0 285 78">
         <g id="gridWater"></g>
         <polyline id="polyWater" fill="none" stroke="#0d9488" stroke-width="2.5" points="" />
         <g id="dotsWater"></g>
@@ -519,7 +520,7 @@
         <span class="card-title">GRAFIK SUHU RUANG DHT22</span>
         <span class="badge-slave" id="chartDayLabel3">HARI 1 (°C)</span>
       </div>
-      <svg class="chart-svg" viewBox="0 0 280 76">
+      <svg class="chart-svg" viewBox="0 0 285 78">
         <g id="gridRoom"></g>
         <polyline id="polyRoom" fill="none" stroke="#d97706" stroke-width="2.5" points="" />
         <g id="dotsRoom"></g>
@@ -556,7 +557,7 @@
       document.getElementById('mobBtnGrafik').classList.toggle('active', mode === 'grafik');
     }
 
-    // --- 1. SINKRONISASI DATA, WAKTU START 0, & KURVA GRAFIK BER-SATUAN PER PENGASINAN ---
+    // --- 1. SINKRONISASI DATA, WAKTU START 0, & KURVA GRAFIK SUMBU X-Y PER PENGASINAN ---
     const params = new URLSearchParams(window.location.search);
     const savedBatch = JSON.parse(localStorage.getItem('active_monitoring_batch') || 'null');
     let allBatches = JSON.parse(localStorage.getItem('blueduck_batches_v1') || '[]');
@@ -602,7 +603,7 @@
     updateTopHeaderStatus();
 
     function renderChartWithUnits(polyId, gridId, dotsId, values, minVal, maxVal, unit, color) {
-      const leftX = 42, rightX = 270, topY = 12, bottomY = 64;
+      const leftX = 46, rightX = 272, topY = 12, bottomY = 64;
       const stepX = (rightX - leftX) / (values.length - 1);
 
       const midVal = Math.round((minVal + maxVal) / 2);
@@ -611,10 +612,29 @@
         { val: midVal, y: (topY + bottomY) / 2 },
         { val: minVal, y: bottomY }
       ];
-      document.getElementById(gridId).innerHTML = yLevels.map(lvl => `
+
+      // Garis bantu horizontal + tanda strip skala (tick) pada sumbu Y
+      const gridLinesHtml = yLevels.map(lvl => `
         <line x1="${leftX}" y1="${lvl.y}" x2="${rightX}" y2="${lvl.y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2" />
-        <text x="${leftX - 4}" y="${lvl.y + 3}" text-anchor="end" font-size="7.5" font-weight="700" fill="#64748b">${lvl.val}${unit}</text>
+        <line x1="${leftX - 3}" y1="${lvl.y}" x2="${leftX}" y2="${lvl.y}" stroke="#334155" stroke-width="1.3" />
+        <text x="${leftX - 5}" y="${lvl.y + 3}" text-anchor="end" font-size="7.5" font-weight="700" fill="#334155">${lvl.val}${unit}</text>
       `).join('');
+
+      // Tanda strip skala (tick) pada sumbu X untuk setiap titik jam
+      const xTicksHtml = values.map((_, idx) => {
+        const x = leftX + idx * stepX;
+        return `<line x1="${x.toFixed(1)}" y1="${bottomY}" x2="${x.toFixed(1)}" y2="${bottomY + 3.5}" stroke="#334155" stroke-width="1.3" />`;
+      }).join('');
+
+      // Garis sumbu Y (tegak) & sumbu X (mendatar) lengkap dengan panah
+      const axesHtml = `
+        <line x1="${leftX}" y1="${topY - 5}" x2="${leftX}" y2="${bottomY}" stroke="#334155" stroke-width="1.5" />
+        <polygon points="${leftX},${topY - 8} ${leftX - 2.5},${topY - 3} ${leftX + 2.5},${topY - 3}" fill="#334155" />
+        <line x1="${leftX}" y1="${bottomY}" x2="${rightX + 5}" y2="${bottomY}" stroke="#334155" stroke-width="1.5" />
+        <polygon points="${rightX + 8},${bottomY} ${rightX + 3},${bottomY - 2.5} ${rightX + 3},${bottomY + 2.5}" fill="#334155" />
+      `;
+
+      document.getElementById(gridId).innerHTML = gridLinesHtml + xTicksHtml + axesHtml;
 
       const coords = values.map((v, idx) => {
         const x = leftX + idx * stepX;
