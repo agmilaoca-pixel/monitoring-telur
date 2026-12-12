@@ -12,7 +12,6 @@
       --green-dark: #163a28;
       --green-mid: #23583d;
       --green-soft: #eaf5ee;
-      --green-border: #86efac;
       --blue-primary: #0ea5e9;
       --blue-dark: #0284c7;
       --blue-soft: #eff6ff;
@@ -97,7 +96,6 @@
       color: var(--green-dark);
     }
 
-    /* TOMBOL LOGIN SEBAGAI PEDAGANG DI SEBELAH DAFTAR HARGA & BELI */
     .btn-merchant-login {
       background: var(--blue-primary);
       color: #ffffff;
@@ -134,9 +132,7 @@
       transition: background 0.2s;
     }
 
-    .btn-cart:hover {
-      background: var(--green-mid);
-    }
+    .btn-cart:hover { background: var(--green-mid); }
 
     .cart-count {
       background: var(--accent-gold);
@@ -158,17 +154,17 @@
       background: #ffffff;
       border: 1px solid var(--border-light);
       border-radius: 22px;
-      padding: 44px 38px;
+      padding: 36px;
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 32px;
       align-items: center;
-      margin-bottom: 44px;
+      margin-bottom: 48px;
       box-shadow: 0 8px 28px rgba(22, 58, 40, 0.05);
     }
 
     @media (max-width: 840px) {
-      .hero-card { grid-template-columns: 1fr; padding: 28px 22px; }
+      .hero-card { grid-template-columns: 1fr; padding: 24px 20px; }
     }
 
     .eyebrow {
@@ -228,49 +224,35 @@
     }
     .btn-outline:hover { background: var(--green-soft); }
 
-    .hero-highlight-box {
-      background: linear-gradient(145deg, #eaf5ee 0%, #eff6ff 100%);
-      border: 1.5px solid var(--blue-border);
+    .hero-image-wrap {
+      position: relative;
       border-radius: 18px;
-      padding: 28px 24px;
-      text-align: center;
+      overflow: hidden;
+      border: 2px solid var(--blue-border);
+      box-shadow: 0 10px 26px rgba(22, 58, 40, 0.1);
     }
 
-    .egg-badge-circle {
-      width: 68px;
-      height: 68px;
-      background: #ffffff;
-      border-radius: 50%;
-      margin: 0 auto 14px;
+    .hero-image-wrap img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-img-caption {
+      background: rgba(22, 58, 40, 0.92);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 12.5px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      font-size: 34px;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
-    }
-
-    .feature-pills {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
       flex-wrap: wrap;
-      margin-top: 16px;
+      gap: 6px;
     }
 
-    .f-pill {
-      background: #ffffff;
-      border: 1px solid #d1fae5;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--green-dark);
-    }
-
-    /* ================= SECTION HEADINGS & CARDS ================= */
-    .section-block {
-      margin-bottom: 48px;
-    }
+    /* ================= SECTION & KARTU BERGAMBAR ================= */
+    .section-block { margin-bottom: 52px; }
 
     .section-title {
       font-family: 'Playfair Display', serif;
@@ -285,33 +267,43 @@
       margin-bottom: 22px;
     }
 
-    .grid-3 {
+    .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 22px;
     }
 
-    .info-card {
+    .photo-card {
       background: #ffffff;
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 4px 16px rgba(22, 58, 40, 0.04);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(22, 58, 40, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .info-card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 8px;
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(22, 58, 40, 0.09);
     }
 
-    .info-card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
+    .photo-card img.card-img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      display: block;
+      background: #eef2ef;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
     }
 
     .tag-label {
@@ -322,7 +314,20 @@
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .card-body h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      font-size: 13.5px;
+      color: var(--text-muted);
     }
 
     .price-row {
@@ -333,7 +338,7 @@
     }
 
     .price-amount {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--blue-dark);
     }
@@ -426,13 +431,13 @@
   </header>
 
   <main class="container">
-    <!-- ================= HERO & KEUNGGULAN TELUR BEBEK BIRU ================= -->
+    <!-- ================= HERO DENGAN FOTO BEBEK / TELUR ASLI ================= -->
     <section class="hero-card" id="telur-bebek-biru">
       <div>
         <div class="eyebrow">TELUR BEBEK BIRU PILIHAN • PENGASINAN PRESISI</div>
         <h1 class="serif-title">Telur Asin Masir &amp; Berminyak dengan Takaran Garam Terukur</h1>
         <p class="hero-desc">
-          Dihasilkan dari telur bebek biru segar yang direndam dalam larutan garam grosok alami dengan kontrol suhu hangat 33°C–40°C dan kepekatan garam presisi selama 7 hari. Kuning telur berwarna jingga kemerahan, berminyak, dan gurih pas tanpa rasa asin berlebih.
+          Dihasilkan dari telur bebek biru pilihan yang direndam dalam larutan garam grosok alami dengan kontrol suhu hangat 33°C–40°C dan kepekatan garam presisi selama 7 hari. Kuning telur berwarna jingga pekat, berminyak, dan gurih pas.
         </p>
         <div class="hero-buttons">
           <a href="#daftar-harga" class="btn-green">Pesan Telur Asin Sekarang</a>
@@ -440,99 +445,121 @@
         </div>
       </div>
 
-      <div class="hero-highlight-box">
-        <div class="egg-badge-circle">🥚</div>
-        <h3 style="font-family: 'Playfair Display', serif; font-size: 21px; color: var(--green-dark); margin-bottom: 8px;">
-          Standar Mutu BlueDuck SmartCuring
-        </h3>
-        <p style="font-size: 13px; color: var(--text-muted);">
-          Setiap batch produksi dipantau sensor suhu, salinitas garam, serta diuji kualitas belahan kuning telurnya oleh mitra pengasin sebelum dikirim ke pelanggan.
-        </p>
-        <div class="feature-pills">
-          <span class="f-pill">✓ Cangkang Biru Tebal</span>
-          <span class="f-pill">✓ Kuning Jingga Masir</span>
-          <span class="f-pill">✓ Tanpa Pengawet Buatan</span>
+      <div class="hero-image-wrap">
+        <img src="bebek-hero.jpg" alt="Telur Bebek Biru BlueDuck SmartCuring" onerror="this.src='telur-biru.jpg'" />
+        <div class="hero-img-caption">
+          <span>✓ 100% Telur Bebek Biru Asli</span>
+          <span>✓ Kuning Jingga Masir &amp; Berminyak</span>
         </div>
       </div>
     </section>
 
-    <!-- ================= OLAHAN & RESEP ================= -->
+    <!-- ================= OLAHAN & RESEP DENGAN FOTO HIDANGAN NYATA ================= -->
     <section class="section-block" id="olahan-resep">
       <div class="eyebrow">INSPIRASI MENU &amp; SAJIAN</div>
       <h2 class="section-title">Olahan &amp; Resep Telur Bebek Asin</h2>
       <p class="section-sub">Kreasi hidangan rumahan maupun menu usaha kuliner berbahan dasar telur bebek asin BlueDuck.</p>
 
-      <div class="grid-3">
-        <article class="info-card">
-          <div>
-            <span class="tag-label">SAJIAN KLASIK</span>
-            <h3>🍳 Telur Asin Rebus Kukus Masir</h3>
-            <p>Kukus telur asin mentah selama 35–40 menit menggunakan api sedang agar putih telur tetap lembut dan minyak alami pada kuning telur keluar sempurna.</p>
+      <div class="grid-cards">
+        <article class="photo-card">
+          <img class="card-img" src="udang.jpg" alt="Udang dan Ayam Saus Telur Asin" />
+          <div class="card-body">
+            <div>
+              <span class="tag-label">MENU FAVORIT</span>
+              <h3>Udang &amp; Ayam Saus Telur Asin</h3>
+              <p>Haluskan 3 butir kuning telur asin matang, tumis bersama mentega, daun kari, dan irisan cabai merah hingga berbuih gurih.</p>
+            </div>
           </div>
         </article>
 
-        <article class="info-card">
-          <div>
-            <span class="tag-label">MENU FAVORIT RESTORAN</span>
-            <h3>🦐 Udang &amp; Ayam Saus Telur Asin</h3>
-            <p>Haluskan 3 butir kuning telur asin matang, tumis bersama mentega tawar, bawang putih cincang, daun kari, dan potongan cabai rawit hingga berbuih gurih.</p>
+        <article class="photo-card">
+          <img class="card-img" src="botokan.jpg" alt="Botok dan Pepes Telur Asin" />
+          <div class="card-body">
+            <div>
+              <span class="tag-label">LAUK NUSANTARA</span>
+              <h3>Botok &amp; Pepes Telur Asin</h3>
+              <p>Padukan telur asin mentah utuh dengan kelapa parut muda, kemangi segar, dan bumbu halus lalu kukus dalam balutan daun pisang.</p>
+            </div>
           </div>
         </article>
 
-        <article class="info-card">
-          <div>
-            <span class="tag-label">LAUK NUSANTARA</span>
-            <h3>🥟 Pepes &amp; Botok Telur Asin</h3>
-            <p>Campurkan telur asin mentah utuh dengan kelapa parut muda, kemangi segar, irisan tomat hijau, dan bumbu halus lalu kukus dalam balutan daun pisang.</p>
+        <article class="photo-card">
+          <img class="card-img" src="nasgor.jpg" alt="Nasi Goreng Kuning Telur Asin" />
+          <div class="card-body">
+            <div>
+              <span class="tag-label">SAJIAN PRAKTIS</span>
+              <h3>Nasi Goreng Kuning Telur Asin</h3>
+              <p>Tumis bawang putih dan kuning telur asin yang dihancurkan hingga harum, masukkan nasi putih, udang, dan daun bawang.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <img class="card-img" src="pasta.jpg" alt="Pasta Creamy Saus Telur Asin" />
+          <div class="card-body">
+            <div>
+              <span class="tag-label">KREASI MODERN</span>
+              <h3>Pasta Creamy Saus Telur Asin</h3>
+              <p>Lelehkan kuning telur asin masir bersama susu cair dan keju parmesan untuk saus pasta gurih lembut bercita rasa Nusantara.</p>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ================= DAFTAR HARGA & BELI ================= -->
+    <!-- ================= DAFTAR HARGA & BELI DENGAN FOTO PRODUK NYATA ================= -->
     <section class="section-block" id="daftar-harga">
       <div class="eyebrow">PEMESANAN LANGSUNG DARI PRODUSEN</div>
       <h2 class="section-title">Daftar Harga &amp; Beli Telur Asin</h2>
       <p class="section-sub">Pilih paket sesuai kebutuhan keluarga, hantaran oleh-oleh, maupun pasokan rutin warung dan katering.</p>
 
-      <div class="grid-3">
-        <article class="info-card">
-          <div>
-            <span class="tag-label">PAKET HARIAN</span>
-            <h3>Paket Keluarga (Isi 6 Butir)</h3>
-            <p>Telur bebek biru matang siap santap dalam kemasan mika aman anti pecah.</p>
-            <div class="price-row">
-              <span class="price-amount">Rp 27.000</span>
-              <span class="price-unit">/ box (6 butir)</span>
+      <div class="grid-cards">
+        <article class="photo-card">
+          <img class="card-img" src="telur-asin.jpg" alt="Telur Asin Matang Masir Isi 6 Butir" />
+          <div class="card-body">
+            <div>
+              <span class="tag-label">PAKET KELUARGA</span>
+              <h3>Telur Asin Masir Matang (6 Butir)</h3>
+              <p>Telur bebek biru matang kukus siap santap, kuning jingga pekat &amp; berminyak dalam kemasan mika aman.</p>
+              <div class="price-row">
+                <span class="price-amount">Rp 27.000</span>
+                <span class="price-unit">/ box (6 butir)</span>
+              </div>
             </div>
+            <button class="btn-green" style="width:100%;" onclick="addToCart('Telur Asin Masir Matang (6 Butir)', 27000)">+ Tambah ke Keranjang</button>
           </div>
-          <button class="btn-green" onclick="addToCart('Paket Keluarga (6 Butir)', 27000)">+ Tambah ke Keranjang</button>
         </article>
 
-        <article class="info-card">
-          <div>
-            <span class="tag-label">PALING LARIS</span>
-            <h3>Paket Hantaran (Isi 10 Butir)</h3>
-            <p>Pilihan favorit untuk oleh-oleh khas, kuning telur jingga pekat &amp; sangat masir.</p>
-            <div class="price-row">
-              <span class="price-amount">Rp 44.000</span>
-              <span class="price-unit">/ box (10 butir)</span>
+        <article class="photo-card">
+          <img class="card-img" src="telur-biru.jpg" alt="Telur Bebek Biru Asin Mentah Siap Olah" />
+          <div class="card-body">
+            <div>
+              <span class="tag-label">SIAP KUKUS / OLAH</span>
+              <h3>Telur Bebek Biru Asin Mentah (10 Butir)</h3>
+              <p>Cocok untuk dikukus segar di rumah atau bahan baku saus telur asin, botok, dan aneka masakan.</p>
+              <div class="price-row">
+                <span class="price-amount">Rp 42.000</span>
+                <span class="price-unit">/ box (10 butir)</span>
+              </div>
             </div>
+            <button class="btn-green" style="width:100%;" onclick="addToCart('Telur Bebek Biru Asin Mentah (10 Butir)', 42000)">+ Tambah ke Keranjang</button>
           </div>
-          <button class="btn-green" onclick="addToCart('Paket Hantaran (10 Butir)', 44000)">+ Tambah ke Keranjang</button>
         </article>
 
-        <article class="info-card">
-          <div>
-            <span class="tag-label">GROSIR KULINER</span>
-            <h3>Paket Mitra Warung / Katering (30 Butir)</h3>
-            <p>Tersedia varian matang rebus atau mentah segar siap olah untuk kebutuhan dapur usaha.</p>
-            <div class="price-row">
-              <span class="price-amount">Rp 125.000</span>
-              <span class="price-unit">/ tray (30 butir)</span>
+        <article class="photo-card">
+          <img class="card-img" src="bebek-hero.jpg" alt="Paket Mitra Katering 30 Butir" />
+          <div class="card-body">
+            <div>
+              <span class="tag-label">PAKET MITRA KULINER</span>
+              <h3>Paket Hantaran &amp; Katering (30 Butir)</h3>
+              <p>Tersedia varian matang rebus atau mentah segar dengan standar tingkat keasinan seragam.</p>
+              <div class="price-row">
+                <span class="price-amount">Rp 125.000</span>
+                <span class="price-unit">/ tray (30 butir)</span>
+              </div>
             </div>
+            <button class="btn-green" style="width:100%;" onclick="addToCart('Paket Mitra Katering (30 Butir)', 125000)">+ Tambah ke Keranjang</button>
           </div>
-          <button class="btn-green" onclick="addToCart('Paket Mitra Katering (30 Butir)', 125000)">+ Tambah ke Keranjang</button>
         </article>
       </div>
     </section>
