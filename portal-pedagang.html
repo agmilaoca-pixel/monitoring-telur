@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BlueDuck SmartCuring — Portal Pedagang Pengasinan</title>
+  <title>BlueDuck SmartCuring — Portal Khusus Pedagang Pengasinan</title>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,8 +19,6 @@
       --blue-dark: #0284c7;
       --blue-soft: #eff6ff;
       --blue-border: #93c5fd;
-      --gold-soft: #fefce8;
-      --gold-border: #fde047;
       --text-dark: #1c2822;
       --text-muted: #5c6b63;
       --border-light: #e2e6e1;
@@ -73,7 +71,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -86,16 +84,13 @@
       border-radius: 8px;
       transition: background 0.2s;
     }
-
-    .nav-links a:hover {
-      background: var(--green-soft);
-      color: var(--green-dark);
-    }
+    .nav-links a:hover { background: var(--green-soft); color: var(--green-dark); }
 
     .nav-right {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .store-badge {
@@ -117,26 +112,31 @@
       font-weight: 600;
       color: var(--text-dark);
       cursor: pointer;
+      text-decoration: none;
     }
     .btn-logout:hover { background: var(--danger-soft); color: var(--danger-text); border-color: #fca5a5; }
 
     /* ================= LOGIN SCREEN ================= */
     #loginSection {
-      min-height: calc(100vh - 64px);
+      min-height: calc(100vh - 68px);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 32px 16px;
     }
 
-    .login-header {
-      text-align: center;
-      margin-bottom: 24px;
+    .login-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 12px 32px rgba(22, 58, 40, 0.08);
     }
 
     .eyebrow {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 1.4px;
       color: var(--green-mid);
@@ -144,34 +144,17 @@
       margin-bottom: 6px;
     }
 
-    .serif-title {
+    .login-card h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 32px;
+      font-size: 28px;
       color: var(--green-dark);
       margin-bottom: 6px;
     }
 
-    .login-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 18px;
-      padding: 32px 28px;
-      width: 100%;
-      max-width: 430px;
-      box-shadow: 0 10px 30px rgba(22, 58, 40, 0.07);
-    }
-
-    .login-card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      color: var(--green-dark);
-      margin-bottom: 4px;
-    }
-
-    .login-card p.sub {
-      font-size: 13px;
+    .login-sub {
+      font-size: 13.5px;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .form-group { margin-bottom: 14px; }
@@ -210,20 +193,10 @@
     }
     .btn-primary-green:hover { background: var(--green-mid); }
 
-    .demo-hint {
-      margin-top: 14px;
-      padding: 10px 12px;
-      background: var(--green-soft);
-      border-radius: 8px;
-      font-size: 12px;
-      color: var(--green-dark);
-      text-align: center;
-    }
-
     /* ================= DASHBOARD PORTAL PEDAGANG ================= */
     #dashboardSection {
       display: none;
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 28px 20px 60px;
     }
@@ -235,6 +208,13 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .dash-top-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--green-dark);
+      margin-bottom: 4px;
     }
 
     .mqtt-pill {
@@ -251,16 +231,13 @@
     .dot-status { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; }
     .dot-online { background: #10b981; }
 
-    /* GRID 2 KOLOM DATAR */
     .main-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 22px;
       align-items: start;
     }
-    @media (max-width: 960px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
 
     .card-box {
       background: #ffffff;
@@ -278,17 +255,8 @@
       margin-bottom: 6px;
     }
 
-    .card-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .card-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .auto-calc-preview {
       background: var(--blue-soft);
@@ -304,15 +272,11 @@
       gap: 8px;
     }
 
-    /* RIWAYAT & JADWAL PANEN */
     .section-divider {
       margin: 22px 0 14px;
       font-size: 15px;
       font-weight: 700;
       color: var(--green-dark);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .batch-item {
@@ -327,20 +291,11 @@
       flex-wrap: wrap;
     }
 
-    .batch-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
+    .batch-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
     .batch-name { font-weight: 700; font-size: 15px; color: var(--green-dark); }
     .badge-done { background: #16a34a; color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
     .badge-3d { background: var(--blue-dark); color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
-
     .batch-dates { font-size: 12.5px; color: var(--text-dark); margin-bottom: 8px; }
-    .batch-dates div { margin-bottom: 2px; }
 
     .sensor-mini-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .mini-pill {
@@ -364,13 +319,7 @@
       display: inline-block;
     }
 
-    .batch-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 145px;
-    }
-
+    .batch-actions { display: flex; flex-direction: column; gap: 6px; min-width: 145px; }
     .btn-act {
       padding: 6px 10px;
       border-radius: 8px;
@@ -381,11 +330,13 @@
       text-align: center;
     }
     .btn-3d { background: #1d4ed8; color: #fff; }
+    .btn-3d:hover { background: #1e40af; }
     .btn-hasil { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .btn-hasil:hover { background: #dbeafe; }
     .btn-kuis { background: #fef9c3; color: #854d0e; border-color: #fde047; }
     .btn-hapus { background: var(--danger-soft); color: var(--danger-text); }
 
-    /* ================= KALENDER PENGASINAN ================= */
+    /* KALENDER */
     .cal-header {
       background: #f4f5f0;
       border: 1px solid var(--border-light);
@@ -412,12 +363,7 @@
       gap: 6px;
       text-align: center;
     }
-    .cal-day-name {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      padding-bottom: 4px;
-    }
+    .cal-day-name { font-size: 11.5px; font-weight: 700; color: var(--text-muted); padding-bottom: 4px; }
     .cal-cell {
       background: #f8f8f6;
       border: 1px solid #ecece8;
@@ -432,36 +378,15 @@
       justify-content: center;
     }
     .cal-cell.empty { background: transparent; border: none; }
-    .cal-cell.start-rendam {
-      background: var(--blue-soft);
-      border: 2px solid #3b82f6;
-      color: #1d4ed8;
-    }
-    .cal-cell.angkat-panen {
-      background: var(--green-soft);
-      border: 2px solid #16a34a;
-      color: #15803d;
-    }
-    .cal-tag {
-      font-size: 9px;
-      font-weight: 700;
-      margin-top: 2px;
-      line-height: 1.1;
-    }
-
-    .cal-legend {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--text-dark);
-    }
+    .cal-cell.start-rendam { background: var(--blue-soft); border: 2px solid #3b82f6; color: #1d4ed8; }
+    .cal-cell.angkat-panen { background: var(--green-soft); border: 2px solid #16a34a; color: #15803d; }
+    .cal-tag { font-size: 9px; font-weight: 700; margin-top: 2px; line-height: 1.1; }
+    .cal-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; }
     .legend-item { display: flex; align-items: center; gap: 6px; font-weight: 600; }
     .box-blue { width: 14px; height: 14px; border: 2px solid #3b82f6; background: var(--blue-soft); border-radius: 4px; }
     .box-green { width: 14px; height: 14px; border: 2px solid #16a34a; background: var(--green-soft); border-radius: 4px; }
 
-    /* ================= PANEL KONTROL AKTUATOR & 3D ================= */
+    /* PANEL KONTROL IOT & 3D */
     .iot-card {
       background: #f4f9ff;
       border: 1.5px solid var(--blue-border);
@@ -469,12 +394,7 @@
       padding: 20px;
       margin-bottom: 20px;
     }
-    .iot-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
+    .iot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .iot-title { font-weight: 700; font-size: 15.5px; color: #0369a1; }
     .live-badge { background: var(--blue-dark); color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
 
@@ -486,21 +406,11 @@
     }
     @media (max-width: 600px) { .sensor-3-grid { grid-template-columns: 1fr; } }
 
-    .s-box {
-      background: #ffffff;
-      border: 1px solid #bae6fd;
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
+    .s-box { background: #ffffff; border: 1px solid #bae6fd; border-radius: 10px; padding: 10px 12px; }
     .s-box span { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
     .s-box strong { font-size: 13px; color: #0369a1; }
 
-    .actuator-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .actuator-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .btn-mqtt-cmd {
       flex: 1;
       padding: 8px 10px;
@@ -524,23 +434,19 @@
       border-radius: 10px;
       font-weight: 700;
       font-size: 13.5px;
-      text-decoration: none;
+      border: none;
+      cursor: pointer;
     }
+    .btn-open-3d:hover { background: #1e40af; }
 
-    /* ================= KUISIONER BELAHAN TELUR ================= */
+    /* KUISIONER */
     .kuisioner-card {
       background: #fffdf5;
       border: 1.5px solid #fcd34d;
       border-radius: 18px;
       padding: 20px;
     }
-    .kuisioner-card h4 {
-      font-size: 16px;
-      font-weight: 700;
-      color: #92400e;
-      margin-bottom: 4px;
-    }
-
+    .kuisioner-card h4 { font-size: 16px; font-weight: 700; color: #92400e; margin-bottom: 4px; }
     .photo-upload-box {
       border: 1.5px dashed #d97706;
       background: #ffffff;
@@ -559,22 +465,9 @@
       background: #fef3c7;
       border: 1px solid #fde68a;
     }
-
-    .radio-row {
-      margin-bottom: 12px;
-    }
-    .radio-row label.group-lbl {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 6px;
-    }
-    .radio-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .radio-row { margin-bottom: 12px; }
+    .radio-row label.group-lbl { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+    .radio-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .radio-pills label {
       background: #ffffff;
       border: 1px solid #d1d5db;
@@ -589,13 +482,13 @@
     }
     .radio-pills input[type="radio"] { accent-color: #d97706; }
 
-    /* MODAL GRAFIK & DATA RATA-RATA */
+    /* MODAL DATA HASIL & GRAFIK */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 200;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 300;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -603,40 +496,35 @@
     .modal-content {
       background: #ffffff;
       border-radius: 18px;
-      max-width: 760px;
+      max-width: 780px;
       width: 100%;
       padding: 24px;
       max-height: 90vh;
       overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
     }
     .avg-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin: 14px 0;
+      margin: 14px 0 18px;
     }
     @media (max-width: 600px) { .avg-grid { grid-template-columns: repeat(2, 1fr); } }
-    .avg-box {
-      background: var(--green-soft);
-      padding: 10px;
-      border-radius: 10px;
-      text-align: center;
-    }
+    .avg-box { background: var(--green-soft); padding: 10px; border-radius: 10px; text-align: center; border: 1px solid #bbf7d0; }
     .avg-box span { font-size: 11px; color: var(--text-muted); display: block; }
-    .avg-box strong { font-size: 16px; color: var(--green-dark); }
+    .avg-box strong { font-size: 15px; color: var(--green-dark); }
   </style>
 </head>
 <body>
 
-  <!-- ================= NAVBAR KHUSUS PEDAGANG ================= -->
+  <!-- ================= NAVBAR ================= -->
   <nav class="navbar">
-    <a href="#" class="brand">
+    <a href="index.html" class="brand">
       <span class="brand-egg"></span>
       <span>BlueDuck SmartCuring</span>
     </a>
 
-    <!-- Menu ini muncul setelah pedagang login -->
-    <div class="nav-links" id="merchantNavLinks" style="display: none;">
+    <div class="nav-links" id="navMenuLinks" style="display: none;">
       <a href="#secStartPengasinan">Catatan Start Pengasinan</a>
       <a href="#secTanggalan">Tanggalan Pengasinan</a>
       <a href="#secRiwayat">Riwayat Panen</a>
@@ -644,26 +532,22 @@
     </div>
 
     <div class="nav-right">
-      <span class="store-badge" id="storeBadge" style="display: none;">🏪 Toko Pedagang: <span id="merchantNameDisplay">Mitra Berkah</span></span>
+      <a href="index.html" class="btn-logout" id="btnBackToStore">← Toko Pembeli</a>
+      <span class="store-badge" id="storeNameBadge" style="display: none;">🏪 Toko Pedagang: <span id="merchantNameDisplay">Mitra Berkah Telur Asin</span></span>
       <button class="btn-logout" id="btnLogout" style="display: none;" onclick="logoutMerchant()">Keluar →</button>
     </div>
   </nav>
 
-  <!-- ================= 1. HALAMAN LOGIN PORTAL PEDAGANG ================= -->
+  <!-- ================= 1. HALAMAN LOGIN KHUSUS PEDAGANG ================= -->
   <section id="loginSection">
-    <div class="login-header">
-      <div class="eyebrow">PORTAL KHUSUS PEDAGANG & PRODUSEN TELUR ASIN</div>
-      <h1 class="serif-title">Login Portal Pedagang Pengasinan</h1>
-      <p style="font-size: 13.5px; color: var(--text-muted);">
-        Masuk untuk mengelola jadwal mulai & panen pengasinan, kontrol alat IoT, serta evaluasi kualitas telur asin.
-      </p>
-    </div>
-
     <div class="login-card">
-      <h2>Masuk ke Akun Pedagang</h2>
-      <p class="sub">Gunakan kredensial mitra pedagang pengasinan terdaftar</p>
+      <div class="eyebrow">PORTAL KHUSUS PEDAGANG PENGASINAN</div>
+      <h1>Login Portal Pedagang</h1>
+      <p class="login-sub">
+        Masuk untuk mengelola catatan start pengasinan, tanggalan panen, monitoring sensor 3D, dan kuisioner hasil belahan telur.
+      </p>
 
-      <form onsubmit="handleLogin(event)">
+      <form onsubmit="handleMerchantLogin(event)">
         <div class="form-group">
           <label>ID Pedagang / Email Terdaftar</label>
           <input type="text" id="loginId" class="form-control" value="pedagang@blueduck.id" required />
@@ -676,23 +560,19 @@
           <label>Nama Usaha / Toko Pengasinan</label>
           <input type="text" id="loginStore" class="form-control" value="Mitra Berkah Telur Asin" required />
         </div>
-        <button type="submit" class="btn-primary-green">Masuk ke Portal Pedagang</button>
+        <button type="submit" class="btn-primary-green">Masuk ke Panel Kontrol Pedagang</button>
       </form>
-
-      <div class="demo-hint">
-        💡 Klik <strong>Masuk ke Portal Pedagang</strong> untuk membuka Panel Kontrol & Monitoring IoT.
-      </div>
     </div>
   </section>
 
-  <!-- ================= 2. PANEL KONTROL & MONITORING PEDAGANG ================= -->
+  <!-- ================= 2. PANEL KONTROL & MONITORING KHUSUS PEDAGANG ================= -->
   <main id="dashboardSection">
     <div class="dash-top-header">
       <div>
-        <div class="eyebrow">PANEL KONTROL & MONITORING KHUSUS PEDAGANG — TERINTEGRASI IOT</div>
-        <h1 class="serif-title">Panel Kontrol Pedagang & Live Sensor Monitoring</h1>
+        <div class="eyebrow">PANEL KONTROL &amp; MONITORING KHUSUS PEDAGANG — TERINTEGRASI IOT</div>
+        <h1>Panel Kontrol Pedagang &amp; Live Sensor Monitoring</h1>
         <p style="font-size: 13.5px; color: var(--text-muted);">
-          Sistem Manajemen Batch, Kontrol Aktuator IoT, Kalender Mulai & Angkat Panen, serta Evaluasi Hasil Belahan Telur
+          Sistem Manajemen Batch, Kontrol Aktuator IoT, Kalender Mulai &amp; Angkat Panen, serta Evaluasi Hasil Belahan Telur
         </p>
       </div>
       <div class="mqtt-pill">
@@ -702,12 +582,12 @@
     </div>
 
     <div class="main-grid">
-      <!-- ============ KOLOM KIRI: FORM START & RIWAYAT ============ -->
+      <!-- KOLOM KIRI: CATATAN START PENGASINAN & RIWAYAT PANEN -->
       <div>
         <div class="card-box" id="secStartPengasinan">
           <h3>📝 Tambah Catatan Pengasinan</h3>
           <p class="card-desc">
-            Batch baru yang disimpan akan otomatis menandai jadwal mulai rendam & tanggal angkat panen pada kalender serta mengirim takaran air & garam ke ESP32.
+            Batch baru yang disimpan akan otomatis menandai jadwal mulai rendam &amp; tanggal angkat panen pada kalender serta mengirim takaran air &amp; garam ke ESP32.
           </p>
 
           <form onsubmit="addBatch(event)">
@@ -736,44 +616,40 @@
               <input type="number" id="eggCount" class="form-control" value="25" min="1" max="100" oninput="updateAutoCalc()" required />
             </div>
 
-            <!-- Kalkulasi Otomatis ESP32 -->
             <div class="auto-calc-preview" id="calcPreview">
               <span>💧 Kebutuhan Air: <strong>4,20 Liter</strong></span>
               <span>🧂 Garam Grosok: <strong>840 gram</strong></span>
               <span>🌡️ Target Suhu: <strong>33°C – 40°C</strong></span>
             </div>
 
-            <button type="submit" class="btn-primary-green">+ Simpan Jadwal ke Kalender & Sinkron 3D</button>
+            <button type="submit" class="btn-primary-green">+ Simpan Jadwal ke Kalender &amp; Sinkron 3D</button>
           </form>
 
-          <!-- RIWAYAT & JADWAL PANEN -->
-          <div class="section-divider" id="secRiwayat">📋 Riwayat & Jadwal Panen Tercatat</div>
+          <div class="section-divider" id="secRiwayat">📋 Riwayat &amp; Jadwal Panen Tercatat</div>
           <div id="batchListContainer"></div>
         </div>
       </div>
 
-      <!-- ============ KOLOM KANAN: TANGGALAN, KONTROL IOT 3D & KUISIONER ============ -->
+      <!-- KOLOM KANAN: TANGGALAN, KONTROL IOT 3D & KUISIONER -->
       <div>
-        <!-- 1. KALENDER PENGASINAN -->
+        <!-- TANGGALAN PENGASINAN -->
         <div class="card-box" id="secTanggalan">
           <div class="cal-header">
             <button class="cal-nav-btn" onclick="changeMonth(-1)">◀</button>
             <strong id="calMonthYear" style="font-size: 16px; color: var(--green-dark);">Desember 2026</strong>
             <button class="cal-nav-btn" onclick="changeMonth(1)">▶</button>
           </div>
-
           <div class="cal-grid" id="calendarGrid"></div>
-
           <div class="cal-legend">
             <div class="legend-item"><span class="box-blue"></span> Mulai Pengasinan (Rendam)</div>
             <div class="legend-item"><span class="box-green"></span> Jadwal Angkat Telur Asin (Panen / Selesai)</div>
           </div>
         </div>
 
-        <!-- 2. PANEL KONTROL AKTUATOR & MONITORING 3D -->
+        <!-- PANEL KONTROL AKTUATOR IOT & MONITORING 3D -->
         <div class="iot-card" id="secPemantauan">
           <div class="iot-top">
-            <div class="iot-title">⚡ Panel Kontrol Aktuator IoT & Monitoring 3D</div>
+            <div class="iot-title">⚡ Panel Kontrol Aktuator IoT &amp; Monitoring 3D</div>
             <span class="live-badge">• LIVE SYNC 3D</span>
           </div>
           <p style="font-size: 12.5px; color: var(--text-dark);">
@@ -790,22 +666,24 @@
               <strong id="liveTemp">DS18B20 | 33,5 °C</strong>
             </div>
             <div class="s-box">
-              <span>WATER LEVEL & RUANG</span>
+              <span>WATER LEVEL &amp; RUANG</span>
               <strong id="liveLevel">4,20 L (87%) • RH 69%</strong>
             </div>
           </div>
 
-          <!-- Tombol Perintah Langsung ke ESP32 via MQTT -->
           <div class="actuator-controls">
-            <button class="btn-mqtt-cmd" onclick="sendMqttCommand('MIX_START')">🔄 Mulai Aduk & Takar Garam</button>
+            <button class="btn-mqtt-cmd" onclick="sendMqttCommand('MIX_START')">🔄 Mulai Aduk &amp; Takar Garam</button>
             <button class="btn-mqtt-cmd" onclick="sendMqttCommand('HEATER_ON')">🔥 Panaskan Air (35°C)</button>
             <button class="btn-mqtt-cmd" onclick="sendMqttCommand('TRANSFER_BOX')">💧 Alirkan ke Boks Telur</button>
           </div>
 
-          <a href="index.html" class="btn-open-3d">🚀 Buka Live Sensor Monitoring 3D (Batch Aktif) →</a>
+          <!-- TOMBOL LANGSUNG MEMBUKA MONITORING-BIRU.HTML -->
+          <button class="btn-open-3d" onclick="open3DMonitoring(activeBatchId)">
+            🚀 Buka Live Sensor Monitoring 3D (Batch Aktif) →
+          </button>
         </div>
 
-        <!-- 3. KUISIONER KUALITAS HASIL BELAHAN TELUR -->
+        <!-- KUISIONER KUALITAS HASIL BELAHAN TELUR -->
         <div class="kuisioner-card" id="secKuisioner">
           <h4>🥚 Kuisioner Kualitas Hasil Belahan Telur (Evaluasi Panen Pedagang)</h4>
           <p style="font-size: 12.5px; color: #78350f; margin-bottom: 10px;">
@@ -824,7 +702,7 @@
                 <img id="eggPhotoPreview" class="photo-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='64' height='64' fill='%23fef3c7'/><circle cx='32' cy='32' r='16' fill='%23f97316'/></svg>" alt="Preview Belahan Telur" />
                 <div>
                   <input type="file" id="eggPhotoInput" accept="image/*" onchange="previewEggPhoto(event)" style="font-size: 12px;" />
-                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Format JPG/PNG — Tampilkan bagian kuning & putih telur</div>
+                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Format JPG/PNG — Tampilkan bagian kuning &amp; putih telur</div>
                 </div>
               </div>
             </div>
@@ -841,9 +719,9 @@
             <div class="radio-row">
               <label class="group-lbl">Tekstur Masir (Sandiness):</label>
               <div class="radio-pills">
-                <label><input type="radio" name="teksturMasir" value="Tidak Masir / Biasa"> Tidak Masir</label>
+                <label><input type="radio" name="teksturMasir" value="Tidak Masir"> Tidak Masir</label>
                 <label><input type="radio" name="teksturMasir" value="Masir Berpasir"> Masir Berpasir</label>
-                <label><input type="radio" name="teksturMasir" value="Sangat Masir & Berminyak" checked> Sangat Masir & Berminyak</label>
+                <label><input type="radio" name="teksturMasir" value="Sangat Masir & Berminyak" checked> Sangat Masir &amp; Berminyak</label>
               </div>
             </div>
 
@@ -851,7 +729,7 @@
               <label class="group-lbl">Tingkat Rasa Asin:</label>
               <div class="radio-pills">
                 <label><input type="radio" name="rasaAsin" value="Kurang Asin"> Kurang Asin</label>
-                <label><input type="radio" name="rasaAsin" value="Pas & Gurih" checked> Pas & Gurih</label>
+                <label><input type="radio" name="rasaAsin" value="Pas & Gurih" checked> Pas &amp; Gurih</label>
                 <label><input type="radio" name="rasaAsin" value="Terlalu Asin"> Terlalu Asin</label>
               </div>
             </div>
@@ -863,14 +741,14 @@
     </div>
   </main>
 
-  <!-- ================= MODAL DATA HASIL & RATA-RATA SENSOR ================= -->
-  <div class="modal-backdrop" id="dataModal">
+  <!-- ================= MODAL DATA HASIL & REKAP GRAFIK SENSOR ================= -->
+  <div class="modal-backdrop" id="dataModal" onclick="if(event.target===this) closeDataModal()">
     <div class="modal-content">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <h3 id="modalBatchTitle" style="font-family: 'Playfair Display', serif; color: var(--green-dark);">Data Hasil Sensor</h3>
+        <h3 id="modalBatchTitle" style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--green-dark);">Rekap Data Hasil &amp; Grafik Sensor</h3>
         <button onclick="closeDataModal()" style="border:none; background:#fee2e2; color:#b91c1c; padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">Tutup ✕</button>
       </div>
-      <p style="font-size: 13px; color: var(--text-muted);">Rekap nilai rata-rata selama proses pengasinan dan grafik tren harian:</p>
+      <p style="font-size: 13px; color: var(--text-muted);">Rekap nilai rata-rata selama proses pengasinan dan grafik tren harian (H1–H7):</p>
 
       <div class="avg-grid">
         <div class="avg-box"><span>Rata-rata TDS</span><strong id="avgTds">992 ppm</strong></div>
@@ -879,17 +757,22 @@
         <div class="avg-box"><span>Volume Air</span><strong id="avgVol">4,20 L</strong></div>
       </div>
 
-      <div style="height: 260px;">
+      <div style="position: relative; height: 280px; width: 100%;">
         <canvas id="modalChartCanvas"></canvas>
+      </div>
+
+      <div style="margin-top: 16px; text-align: right;">
+        <button class="btn-act btn-3d" style="padding: 9px 16px; font-size: 12.5px;" onclick="open3DMonitoring(currentModalBatchId)">
+          🔭 Buka Tampilan Wadah 3D untuk Batch Ini →
+        </button>
       </div>
     </div>
   </div>
 
   <script>
-    // ================= STATE & DATA AWAL =================
     let batches = JSON.parse(localStorage.getItem("blueduck_batches")) || [
       {
-        id: 1,
+        id: 1794547140839,
         name: "pengasinan 2",
         eggs: 21,
         startDate: "2026-12-12",
@@ -900,6 +783,8 @@
         level: "87% (4,2 L)",
         rh: "69%",
         active3D: true,
+        chartTds: [965, 974, 983, 989, 992, 994, 992],
+        chartTemp: [33.1, 33.4, 33.6, 33.5, 33.8, 33.4, 33.5],
         evaluation: {
           warna: "Jingga / Orange Pekat",
           masir: "Sangat Masir & Berminyak",
@@ -907,7 +792,7 @@
         }
       },
       {
-        id: 2,
+        id: 1794547140111,
         name: "PENGASINAN 1",
         eggs: 25,
         startDate: "2026-12-01",
@@ -918,40 +803,147 @@
         level: "87% (4,2 L)",
         rh: "68%",
         active3D: false,
+        chartTds: [950, 962, 971, 979, 984, 986, 985],
+        chartTemp: [32.8, 33.0, 33.2, 33.1, 33.3, 33.0, 33.1],
         evaluation: null
       }
     ];
 
+    let activeBatchId = batches[0] ? batches[0].id : 1794547140839;
+    let currentModalBatchId = activeBatchId;
     let viewYear = 2026;
-    let viewMonth = 11; // Desember (0-indexed)
+    let viewMonth = 11; // Desember
     let modalChartInstance = null;
 
-    // ================= LOGIN / LOGOUT =================
-    function handleLogin(e) {
+    // Cek sesi login pedagang
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedStore = localStorage.getItem("blueduck_merchant_store");
+      if (savedStore) {
+        enterDashboard(savedStore);
+      }
+    });
+
+    function handleMerchantLogin(e) {
       e.preventDefault();
-      const storeName = document.getElementById("loginStore").value || "Mitra Berkah";
+      const storeName = document.getElementById("loginStore").value || "Mitra Berkah Telur Asin";
+      localStorage.setItem("blueduck_merchant_store", storeName);
+      enterDashboard(storeName);
+    }
+
+    function enterDashboard(storeName) {
       document.getElementById("merchantNameDisplay").textContent = storeName;
       document.getElementById("loginSection").style.display = "none";
       document.getElementById("dashboardSection").style.display = "block";
-      document.getElementById("merchantNavLinks").style.display = "flex";
-      document.getElementById("storeBadge").style.display = "inline-block";
+      document.getElementById("navMenuLinks").style.display = "flex";
+      document.getElementById("storeNameBadge").style.display = "inline-block";
       document.getElementById("btnLogout").style.display = "inline-block";
       renderAll();
       connectMQTT();
     }
 
     function logoutMerchant() {
-      document.getElementById("loginSection").style.display = "flex";
+      localStorage.removeItem("blueduck_merchant_store");
       document.getElementById("dashboardSection").style.display = "none";
-      document.getElementById("merchantNavLinks").style.display = "none";
-      document.getElementById("storeBadge").style.display = "none";
+      document.getElementById("navMenuLinks").style.display = "none";
+      document.getElementById("storeNameBadge").style.display = "none";
       document.getElementById("btnLogout").style.display = "none";
+      document.getElementById("loginSection").style.display = "flex";
+    }
+
+    // ================= BUKA PEMANTAUAN 3D (MONITORING-BIRU.HTML) =================
+    function open3DMonitoring(id) {
+      const b = batches.find(item => item.id === id) || batches[0];
+      if (!b) return;
+      activeBatchId = b.id;
+      batches.forEach(item => item.active3D = (item.id === b.id));
+      localStorage.setItem("blueduck_batches", JSON.stringify(batches));
+      renderAll();
+
+      const url3D = `monitoring-biru.html?id=${encodeURIComponent(b.id)}&batch=${encodeURIComponent(b.name)}&start=${encodeURIComponent(b.startDate)}&end=${encodeURIComponent(b.endDate)}&eggs=${encodeURIComponent(b.eggs)}&days=${encodeURIComponent(b.duration)}`;
+      window.open(url3D, "_blank");
+    }
+
+    // ================= BUKA MODAL REKAP DATA & GRAFIK HARIAN =================
+    function openDataModal(id) {
+      const b = batches.find(item => item.id === id) || batches[0];
+      if (!b) return;
+      currentModalBatchId = b.id;
+
+      document.getElementById("modalBatchTitle").textContent = `Rekap Data Hasil — ${b.name} (${b.eggs} Butir)`;
+      document.getElementById("avgTds").textContent = b.tds || "992 ppm (17.3%)";
+      document.getElementById("avgTemp").textContent = b.temp || "33.5°C";
+      document.getElementById("avgRh").textContent = b.rh || "69%";
+      document.getElementById("avgVol").textContent = b.level || "87% (4,2 L)";
+
+      document.getElementById("dataModal").style.display = "flex";
+
+      const tdsSeries = b.chartTds || [965, 974, 983, 989, 992, 994, 992];
+      const tempSeries = b.chartTemp || [33.1, 33.4, 33.6, 33.5, 33.8, 33.4, 33.5];
+
+      const ctx = document.getElementById("modalChartCanvas").getContext("2d");
+      if (modalChartInstance) modalChartInstance.destroy();
+      modalChartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["Hari 1", "Hari 2", "Hari 3", "Hari 4", "Hari 5", "Hari 6", "Hari 7"],
+          datasets: [
+            {
+              label: "Kepekatan Garam TDS (ppm)",
+              data: tdsSeries,
+              borderColor: "#0284c7",
+              backgroundColor: "rgba(2, 132, 199, 0.12)",
+              yAxisID: "y",
+              fill: true,
+              tension: 0.35,
+              borderWidth: 2.5,
+              pointRadius: 4
+            },
+            {
+              label: "Suhu Larutan (°C)",
+              data: tempSeries,
+              borderColor: "#16a34a",
+              backgroundColor: "rgba(22, 163, 74, 0.1)",
+              yAxisID: "y1",
+              fill: false,
+              tension: 0.35,
+              borderWidth: 2.5,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          scales: {
+            y: {
+              type: "linear",
+              display: true,
+              position: "left",
+              title: { display: true, text: "TDS Garam (ppm)", color: "#0284c7" }
+            },
+            y1: {
+              type: "linear",
+              display: true,
+              position: "right",
+              min: 25,
+              max: 42,
+              grid: { drawOnChartArea: false },
+              title: { display: true, text: "Suhu Larutan (°C)", color: "#16a34a" }
+            }
+          }
+        }
+      });
+    }
+
+    function closeDataModal() {
+      document.getElementById("dataModal").style.display = "none";
     }
 
     // ================= KALKULASI AIR & GARAM OTOMATIS =================
     function updateAutoCalc() {
       const n = parseInt(document.getElementById("eggCount").value) || 0;
-      const volAir = Math.max(1.5, (5.8 - n * 0.065)).toFixed(2);
+      const volAir = Math.max(1.5, (5.825 - n * 0.065)).toFixed(2);
       const beratGaram = Math.round(volAir * 200);
       document.getElementById("calcPreview").innerHTML = `
         <span>💧 Kebutuhan Air: <strong>${volAir.replace('.', ',')} Liter</strong></span>
@@ -960,7 +952,6 @@
       `;
     }
 
-    // ================= TAMBAH & HAPUS BATCH =================
     function formatTanggalIndo(dateStr) {
       const bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
       const d = new Date(dateStr + "T00:00:00");
@@ -979,12 +970,14 @@
       endObj.setDate(startObj.getDate() + duration);
       const endDate = endObj.toISOString().split("T")[0];
 
-      const volAir = Math.max(1.5, (5.8 - eggs * 0.065)).toFixed(2);
+      const volAir = Math.max(1.5, (5.825 - eggs * 0.065)).toFixed(2);
       const beratGaram = Math.round(volAir * 200);
 
       batches.forEach(b => b.active3D = false);
-      const newBatch = {
-        id: Date.now(),
+      const newId = Date.now();
+      activeBatchId = newId;
+      batches.unshift({
+        id: newId,
         name,
         eggs,
         startDate,
@@ -995,14 +988,14 @@
         level: `87% (${volAir} L)`,
         rh: "69%",
         active3D: true,
+        chartTds: [960, 970, 978, 985, 989, 991, 990],
+        chartTemp: [33.0, 33.3, 33.5, 33.6, 33.5, 33.4, 33.5],
         evaluation: null
-      };
+      });
 
-      batches.unshift(newBatch);
       saveAndRender();
       document.getElementById("batchName").value = "";
 
-      // Kirim perintah takaran batch baru ke ESP32 via MQTT
       if (window.mqttClient && window.mqttClient.connected) {
         window.mqttClient.publish("blueduck/esp32/batch", JSON.stringify({
           batch: name,
@@ -1012,17 +1005,12 @@
           durasi_hari: duration
         }));
       }
-      alert(`Batch "${name}" disimpan! Kalender otomatis menandai Mulai Rendam (${formatTanggalIndo(startDate)}) dan Angkat Panen (${formatTanggalIndo(endDate)}).`);
+      alert(`Batch "${name}" disimpan! Kalender menandai Mulai Rendam (${formatTanggalIndo(startDate)}) dan Angkat Panen (${formatTanggalIndo(endDate)}).`);
     }
 
     function deleteBatch(id) {
       if (!confirm("Hapus catatan batch pengasinan ini?")) return;
       batches = batches.filter(b => b.id !== id);
-      saveAndRender();
-    }
-
-    function setActive3D(id) {
-      batches.forEach(b => b.active3D = (b.id === id));
       saveAndRender();
     }
 
@@ -1036,7 +1024,6 @@
       renderAll();
     }
 
-    // ================= RENDER DAFTAR RIWAYAT & KALENDER =================
     function renderAll() {
       renderBatchList();
       renderCalendar();
@@ -1047,6 +1034,7 @@
       const container = document.getElementById("batchListContainer");
       const active = batches.find(b => b.active3D) || batches[0];
       if (active) {
+        activeBatchId = active.id;
         document.getElementById("activeBatchLabel").textContent = `${active.name} (${active.eggs} butir)`;
       }
 
@@ -1074,7 +1062,7 @@
             ` : ''}
           </div>
           <div class="batch-actions">
-            <button class="btn-act btn-3d" onclick="setActive3D(${b.id})">🔭 Pantau 3D</button>
+            <button class="btn-act btn-3d" onclick="open3DMonitoring(${b.id})">🔭 Pantau 3D</button>
             <button class="btn-act btn-hasil" onclick="openDataModal(${b.id})">📊 Data Hasil</button>
             <button class="btn-act btn-kuis" onclick="selectBatchForKuisioner(${b.id})">🥚 Kuisioner Belah Telur</button>
             <button class="btn-act btn-hapus" onclick="deleteBatch(${b.id})">Hapus</button>
@@ -1089,13 +1077,10 @@
 
       const firstDay = new Date(viewYear, viewMonth, 1).getDay();
       const totalDays = new Date(viewYear, viewMonth + 1, 0).getDate();
-
       const dayHeaders = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
       let html = dayHeaders.map(d => `<div class="cal-day-name">${d}</div>`).join("");
 
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-cell empty"></div>`;
-      }
+      for (let i = 0; i < firstDay; i++) html += `<div class="cal-cell empty"></div>`;
 
       for (let day = 1; day <= totalDays; day++) {
         const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -1111,10 +1096,8 @@
           cls += " angkat-panen";
           tag = `<span class="cal-tag">🟢 Angkat / Panen</span>`;
         }
-
         html += `<div class="${cls}"><span>${day}</span>${tag}</div>`;
       }
-
       document.getElementById("calendarGrid").innerHTML = html;
     }
 
@@ -1125,7 +1108,6 @@
       renderCalendar();
     }
 
-    // ================= KUISIONER BELAH TELUR =================
     function renderEvalDropdown() {
       const sel = document.getElementById("evalBatchSelect");
       sel.innerHTML = batches.map(b => `<option value="${b.id}">${b.name} (${b.eggs} butir)</option>`).join("");
@@ -1135,9 +1117,7 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById("eggPhotoPreview").src = reader.result;
-      };
+      reader.onload = () => { document.getElementById("eggPhotoPreview").src = reader.result; };
       reader.readAsDataURL(file);
     }
 
@@ -1152,65 +1132,19 @@
       if (target) {
         target.evaluation = { warna, masir, asin };
         saveAndRender();
-        alert(`Hasil evaluasi belahan telur untuk "${target.name}" berhasil disimpan ke riwayat!`);
+        alert(`Hasil evaluasi belahan telur untuk "${target.name}" berhasil disimpan!`);
       }
     }
 
-    // ================= MODAL DATA RATA-RATA & GRAFIK =================
-    function openDataModal(id) {
-      const b = batches.find(item => item.id === id);
-      if (!b) return;
-      document.getElementById("modalBatchTitle").textContent = `Data Hasil & Rata-Rata — ${b.name} (${b.eggs} Butir)`;
-      document.getElementById("avgTds").textContent = b.tds;
-      document.getElementById("avgTemp").textContent = b.temp;
-      document.getElementById("avgRh").textContent = b.rh;
-      document.getElementById("avgVol").textContent = b.level;
-      document.getElementById("dataModal").style.display = "flex";
-
-      const ctx = document.getElementById("modalChartCanvas").getContext("2d");
-      if (modalChartInstance) modalChartInstance.destroy();
-      modalChartInstance = new Chart(ctx, {
-        type: "line",
-        data: {
-          labels: ["Hari 1", "Hari 2", "Hari 3", "Hari 4", "Hari 5", "Hari 6", "Hari 7"],
-          datasets: [
-            {
-              label: "Kepekatan Garam (ppm)",
-              data: [975, 982, 988, 991, 995, 992, 994],
-              borderColor: "#0284c7",
-              backgroundColor: "rgba(2,132,199,0.12)",
-              fill: true,
-              tension: 0.3
-            },
-            {
-              label: "Suhu Larutan (°C x 25)",
-              data: [835, 840, 832, 838, 842, 837, 838],
-              borderColor: "#16a34a",
-              fill: false,
-              tension: 0.3
-            }
-          ]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-    }
-
-    function closeDataModal() {
-      document.getElementById("dataModal").style.display = "none";
-    }
-
-    // ================= KONEKSI MQTT REAL-TIME KE ESP32 =================
     function connectMQTT() {
       try {
         const client = mqtt.connect("wss://broker.emqx.io:8084/mqtt");
         window.mqttClient = client;
-
         client.on("connect", () => {
           document.getElementById("mqttDot").classList.add("dot-online");
           document.getElementById("mqttStatusText").textContent = "MQTT: Terhubung (broker.emqx.io)";
           client.subscribe("blueduck/esp32/telemetry");
         });
-
         client.on("message", (topic, payload) => {
           try {
             const data = JSON.parse(payload.toString());
@@ -1229,7 +1163,7 @@
         window.mqttClient.publish("blueduck/esp32/cmd", JSON.stringify({ command: cmd }));
         alert(`Perintah "${cmd}" berhasil dikirim ke ESP32 Master!`);
       } else {
-        alert(`Simulasi perintah "${cmd}" tercatat (MQTT sedang offline).`);
+        alert(`Simulasi perintah "${cmd}" tercatat.`);
       }
     }
   </script>
