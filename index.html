@@ -1,27 +1,22 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BlueDuck SmartCuring — Telur Bebek Biru Asin Masir &amp; Berminyak</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueDuck SmartCuring — Telur Bebek Biru, Olahan &amp; Pemesanan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #f8f6f0;
-      --bg-card: #ffffff;
-      --green-dark: #163a28;
-      --green-mid: #23583d;
-      --green-soft: #eaf5ee;
-      --blue-primary: #0ea5e9;
-      --blue-dark: #0284c7;
-      --blue-soft: #eff6ff;
-      --blue-border: #93c5fd;
-      --accent-gold: #eab308;
-      --text-dark: #1c2822;
-      --text-muted: #5c6b63;
-      --border-light: #e2e6e1;
-      --danger-soft: #fee2e2;
-      --danger-text: #b91c1c;
+      --bg-cream: #faf7f0;
+      --bg-sand: #f1ece1;
+      --green-dark: #1b4332;
+      --green-mid: #2d6a4f;
+      --green-soft: #d8f3dc;
+      --duck-blue: #3b82f6;
+      --accent-gold: #fde047;
+      --text-dark: #1f2937;
+      --text-muted: #4b5563;
+      --white: #ffffff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,638 +28,1081 @@
       line-height: 1.6;
     }
 
-    /* ================= NAVBAR UTAMA ================= */
-    .navbar {
-      background: #ffffff;
-      border-bottom: 4px solid var(--green-dark);
-      padding: 12px 32px;
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 240, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(27, 67, 50, 0.12);
+    }
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      gap: 12px;
     }
-
-    .nav-left-group {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
+    .logo {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 18px;
+      font-weight: 800;
+      font-size: 17px;
       color: var(--green-dark);
       text-decoration: none;
+      flex-shrink: 0;
     }
-
-    .brand-egg {
-      width: 28px;
-      height: 32px;
-      background: radial-gradient(circle at 35% 30%, #93c5fd, #2563eb);
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      display: inline-block;
-      box-shadow: inset -2px -2px 6px rgba(0, 0, 0, 0.15);
-    }
-
-    .nav-links {
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 16px;
+      align-items: center;
       flex-wrap: wrap;
     }
-
-    .nav-links a.menu-item {
+    nav a {
       text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
       color: var(--text-dark);
-      padding: 7px 12px;
-      border-radius: 8px;
-      transition: background 0.2s, color 0.2s;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: color 0.2s;
+      white-space: nowrap;
     }
+    nav a:hover { color: var(--green-mid); }
 
-    .nav-links a.menu-item:hover {
-      background: var(--green-soft);
-      color: var(--green-dark);
-    }
-
-    .btn-merchant-login {
-      background: var(--blue-primary);
-      color: #ffffff;
-      padding: 8px 16px;
+    /* Tombol Login Pedagang di Navbar */
+    .nav-merchant-pill {
+      background: #0284c7;
+      color: #ffffff !important;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
+      font-weight: 700 !important;
+      border: 1px solid #38bdf8;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 3px 10px rgba(14, 165, 233, 0.28);
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
       transition: background 0.2s, transform 0.15s;
     }
-
-    .btn-merchant-login:hover {
-      background: var(--blue-dark);
+    .nav-merchant-pill:hover {
+      background: #0369a1;
       transform: translateY(-1px);
     }
 
-    .btn-cart {
+    .btn-cart-nav {
       background: var(--green-dark);
-      color: #ffffff;
-      border: none;
-      padding: 8px 18px;
+      color: var(--white);
+      padding: 9px 16px;
       border-radius: 999px;
-      font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: background 0.2s;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.25);
+      flex-shrink: 0;
     }
-
-    .btn-cart:hover { background: var(--green-mid); }
-
-    .cart-count {
+    .btn-cart-nav:hover {
+      background: var(--green-mid);
+      transform: translateY(-1px);
+    }
+    .cart-badge-count {
       background: var(--accent-gold);
       color: var(--green-dark);
-      padding: 1px 8px;
+      padding: 1px 7px;
       border-radius: 999px;
-      font-weight: 700;
       font-size: 12px;
+      font-weight: 800;
     }
 
-    /* ================= CONTAINER & HERO ================= */
-    .container {
+    /* Hero Section */
+    .hero {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 36px 20px 70px;
-    }
-
-    .hero-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 22px;
-      padding: 36px;
+      padding: 48px 24px 36px;
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 32px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
       align-items: center;
-      margin-bottom: 48px;
-      box-shadow: 0 8px 28px rgba(22, 58, 40, 0.05);
     }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
 
-    @media (max-width: 840px) {
-      .hero-card { grid-template-columns: 1fr; padding: 24px 20px; }
-    }
-
-    .eyebrow {
-      font-size: 11.5px;
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      color: var(--green-mid);
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 18px;
     }
-
-    .serif-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 36px;
+    .hero h1 {
+      font-size: 44px;
+      line-height: 1.15;
       color: var(--green-dark);
-      line-height: 1.2;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
-
-    .hero-desc {
-      font-size: 14.5px;
+    .hero p {
+      font-size: 16px;
       color: var(--text-muted);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
+      max-width: 520px;
     }
-
-    .hero-buttons {
+    .hero-actions {
       display: flex;
-      gap: 12px;
       flex-wrap: wrap;
+      gap: 14px;
     }
-
-    .btn-green {
+    .btn-primary {
       background: var(--green-dark);
-      color: #ffffff;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-size: 14px;
+      color: var(--white);
+      padding: 14px 26px;
+      border-radius: 10px;
       font-weight: 700;
+      font-size: 15px;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 22px rgba(27, 67, 50, 0.25);
       border: none;
       cursor: pointer;
-      display: inline-block;
-      transition: background 0.2s;
+      transition: all 0.2s;
     }
-    .btn-green:hover { background: var(--green-mid); }
-
-    .btn-outline {
-      background: #ffffff;
+    .btn-primary:hover {
+      background: var(--green-mid);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: var(--white);
       color: var(--green-dark);
-      border: 1.5px solid var(--green-dark);
-      padding: 11px 20px;
-      border-radius: 12px;
-      font-size: 14px;
+      border: 1.5px solid rgba(27, 67, 50, 0.25);
+      padding: 14px 24px;
+      border-radius: 10px;
       font-weight: 700;
+      font-size: 15px;
       text-decoration: none;
-      display: inline-block;
+      transition: all 0.2s;
     }
-    .btn-outline:hover { background: var(--green-soft); }
+    .btn-secondary:hover {
+      border-color: var(--green-dark);
+      background: var(--bg-sand);
+    }
 
-    .hero-image-wrap {
-      position: relative;
-      border-radius: 18px;
+    /* Foto Asli Hero */
+    .hero-visual { position: relative; }
+    .hero-img-card {
+      border-radius: 24px;
       overflow: hidden;
-      border: 2px solid var(--blue-border);
-      box-shadow: 0 10px 26px rgba(22, 58, 40, 0.1);
+      box-shadow: 0 24px 48px rgba(27, 67, 50, 0.16);
+      border: 6px solid var(--white);
+      background: linear-gradient(135deg, #dcfce7, #fef9c3);
     }
-
-    .hero-image-wrap img {
+    .hero-img-card img {
       width: 100%;
-      height: 310px;
+      height: 400px;
       object-fit: cover;
       display: block;
     }
+    .floating-egg-badge {
+      position: absolute;
+      bottom: -16px;
+      left: -14px;
+      background: var(--white);
+      padding: 14px 18px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #dbeafe;
+    }
+    .egg-icon-circle {
+      width: 40px;
+      height: 48px;
+      background: radial-gradient(circle at 35% 30%, #eff6ff, #93c5fd 70%, #60a5fa);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: inset -4px -4px 8px rgba(30, 64, 175, 0.15);
+      flex-shrink: 0;
+    }
 
-    .hero-img-caption {
-      background: rgba(22, 58, 40, 0.92);
-      color: #ffffff;
-      padding: 10px 16px;
-      font-size: 12.5px;
+    /* Feature Strip */
+    .strip-wrapper {
+      max-width: 1180px;
+      margin: 28px auto 60px;
+      padding: 0 24px;
+    }
+    .feature-strip {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      box-shadow: 0 10px 30px rgba(27, 67, 50, 0.06);
+      border: 1px solid rgba(27, 67, 50, 0.08);
+    }
+    @media (max-width: 860px) { .feature-strip { grid-template-columns: repeat(2, 1fr); } }
+    .strip-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .strip-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .strip-item h4 { font-size: 14px; color: var(--green-dark); font-weight: 800; }
+    .strip-item p { font-size: 12px; color: var(--text-muted); }
+
+    /* About Section */
+    .about-section {
+      max-width: 1180px;
+      margin: 0 auto 70px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .about-section { grid-template-columns: 1fr; } }
+    .about-grid-imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .about-grid-imgs img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 4px solid var(--white);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+      background: #e5e7eb;
+    }
+    .about-grid-imgs img:first-child { margin-top: 24px; }
+    .section-kicker {
+      color: var(--green-mid);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .about-text h2 {
+      font-size: 34px;
+      color: var(--green-dark);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+    .check-list {
+      list-style: none;
+      margin: 18px 0 26px;
+      display: grid;
+      gap: 10px;
+    }
+    .check-list li {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .check-list span {
+      background: var(--green-dark);
+      color: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    /* Olahan Kuliner Section */
+    .recipes-section {
+      max-width: 1180px;
+      margin: 0 auto 75px;
+      padding: 0 24px;
+    }
+    .section-header-center {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+    .section-header-center h2 {
+      font-size: 34px;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 960px) { .cards-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .cards-4 { grid-template-columns: 1fr; } }
+
+    .recipe-card {
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(27, 67, 50, 0.1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+    .recipe-card:hover { transform: translateY(-5px); }
+    .recipe-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      background: #e5e7eb;
+    }
+    .recipe-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .recipe-body h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+    .recipe-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .btn-recipe {
+      background: var(--bg-cream);
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-dark);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .btn-recipe:hover {
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    /* Daftar Harga & Keranjang Belanja */
+    .shop-section {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 64px 24px;
+    }
+    .shop-container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .shop-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .shop-header h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+    .shop-header p {
+      color: #a7f3d0;
+      font-size: 15px;
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .shop-grid { grid-template-columns: 1fr; } }
+
+    .shop-price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .price-item {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 16px;
+      padding: 16px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+      gap: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
     }
+    .price-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .egg-mini {
+      width: 34px;
+      height: 42px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 35% 30%, #eff6ff, #93c5fd 70%, #60a5fa);
+      flex-shrink: 0;
+    }
+    .egg-mini.raw {
+      background: radial-gradient(circle at 35% 30%, #fefce8, #fde047 75%, #eab308);
+    }
+    .price-item-info h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .price-item-info p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .price-item-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .price-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green-dark);
+      white-space: nowrap;
+    }
+    .btn-add-item {
+      background: var(--green-dark);
+      color: var(--white);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-add-item:hover { background: var(--green-mid); }
 
-    /* ================= SECTION & KARTU BERGAMBAR ================= */
-    .section-block { margin-bottom: 52px; }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 28px;
+    /* Live Cart Box */
+    .cart-card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .cart-card h3 {
+      font-size: 22px;
       color: var(--green-dark);
       margin-bottom: 6px;
     }
-
-    .section-sub {
-      font-size: 14px;
+    .cart-sub {
+      font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
-
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 22px;
-    }
-
-    .photo-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(22, 58, 40, 0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(22, 58, 40, 0.09);
-    }
-
-    .photo-card img.card-img {
-      width: 100%;
-      height: 205px;
-      object-fit: cover;
-      display: block;
-      background: #eef2ef;
-    }
-
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-    }
-
-    .tag-label {
-      display: inline-block;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      width: fit-content;
-    }
-
-    .card-body h3 {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 8px;
-    }
-
-    .card-body p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-
-    .price-row {
-      margin: 14px 0 16px;
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .price-amount {
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--blue-dark);
-    }
-
-    .price-unit {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    /* ================= MODAL KERANJANG BELANJA ================= */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .cart-modal {
-      background: #ffffff;
-      border-radius: 18px;
-      max-width: 480px;
-      width: 100%;
-      padding: 26px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
-    }
-
-    .cart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
     .cart-item-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border-light);
-      font-size: 13.5px;
+      border-bottom: 1px solid var(--bg-sand);
+      padding: 11px 0;
     }
-
-    .btn-remove-item {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border: none;
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 11.5px;
+    .cart-item-info h4 { font-size: 14px; color: var(--text-dark); }
+    .cart-item-info p { font-size: 12px; color: var(--text-muted); }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-qty {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--green-dark);
+      background: var(--white);
+      color: var(--green-dark);
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    .btn-qty:hover { background: var(--green-soft); }
+    .qty-val {
+      font-weight: 800;
+      font-size: 14px;
+      width: 22px;
+      text-align: center;
+    }
+    .form-group { margin-top: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(27, 67, 50, 0.2);
+      font-family: inherit;
+      font-size: 13.5px;
+      background: var(--white);
+    }
+    .cart-total-box {
+      background: var(--bg-cream);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: var(--green-dark);
+      border: 1.5px dashed var(--green-dark);
+    }
+    .btn-wa-submit {
+      display: block;
+      width: 100%;
+      background: #16a34a;
+      color: var(--white);
+      border: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 16px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+    }
+    .btn-wa-submit:hover { background: #15803d; }
+
+    /* Modal Resep */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .modal-title { font-size: 23px; color: var(--green-dark); margin-bottom: 8px; }
+    .recipe-details-title { font-size: 15px; font-weight: 800; color: var(--green-dark); margin: 14px 0 6px; }
+    .recipe-list { padding-left: 20px; font-size: 14px; color: var(--text-dark); }
+    .recipe-list li { margin-bottom: 5px; }
 
     footer {
-      background: var(--green-dark);
-      color: #e2e8f0;
+      background: #122c21;
+      color: #d1fae5;
       text-align: center;
-      padding: 24px 16px;
+      padding: 22px 16px;
       font-size: 13px;
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= NAVBAR ATAS: PEMBELI + LOGIN SEBAGAI PEDAGANG ================= -->
-  <header class="navbar">
-    <div class="nav-left-group">
-      <a href="index.html" class="brand">
-        <span class="brand-egg"></span>
+  <!-- ================= NAVBAR ATAS ================= -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">🥚</span>
         <span>BlueDuck SmartCuring</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="#telur-bebek-biru" class="menu-item">Telur Bebek Biru</a>
-        <a href="#olahan-resep" class="menu-item">Olahan &amp; Resep</a>
-        <a href="#daftar-harga" class="menu-item">Daftar Harga &amp; Beli</a>
-        <a href="portal-pedagang.html" class="btn-merchant-login">🔐 Login sebagai Pedagang</a>
+      <nav>
+        <ul>
+          <li><a href="#tentang">Telur Bebek Biru</a></li>
+          <li><a href="#resep">Olahan &amp; Resep</a></li>
+          <li><a href="#belanja">Daftar Harga &amp; Beli</a></li>
+          <li><a href="portal-pedagang.html" class="nav-merchant-pill">🔐 Login Pedagang</a></li>
+        </ul>
       </nav>
-    </div>
 
-    <button class="btn-cart" onclick="openCartModal()">
-      🛒 Keranjang <span class="cart-count" id="cartBadge">0</span>
-    </button>
+      <a href="#belanja" class="btn-cart-nav">
+        🛒 Keranjang <span class="cart-badge-count" id="navCartCount">0</span>
+      </a>
+    </div>
   </header>
 
-  <main class="container">
-    <!-- ================= HERO DENGAN FOTO BEBEK / TELUR ASLI ================= -->
-    <section class="hero-card" id="telur-bebek-biru">
-      <div>
-        <div class="eyebrow">TELUR BEBEK BIRU PILIHAN • PENGASINAN PRESISI</div>
-        <h1 class="serif-title">Telur Asin Masir &amp; Berminyak dengan Takaran Garam Terukur</h1>
-        <p class="hero-desc">
-          Dihasilkan dari telur bebek biru pilihan yang direndam dalam larutan garam grosok alami dengan kontrol suhu hangat 33°C–40°C dan kepekatan garam presisi selama 7 hari. Kuning telur berwarna jingga pekat, berminyak, dan gurih pas.
-        </p>
-        <div class="hero-buttons">
-          <a href="#daftar-harga" class="btn-green">Pesan Telur Asin Sekarang</a>
-          <a href="#olahan-resep" class="btn-outline">Lihat Ide Olahan &amp; Resep</a>
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero">
+    <div>
+      <div class="hero-tag">🦆 Telur Bebek Biru Pilihan • Teknologi SmartCuring</div>
+      <h1>Telur Asin Masir &amp; Berminyak dengan Kendali Garam Presisi</h1>
+      <p>
+        Diproduksi dari telur bebek cangkang biru berkualitas tinggi melalui proses pengasinan modern terpantau suhu dan salinitas otomatis—menghasilkan kuning telur jingga pekat, berminyak, dan gurih pas.
+      </p>
+      <div class="hero-actions">
+        <a href="#belanja" class="btn-primary">Pesan Telur Asin Sekarang →</a>
+        <a href="#resep" class="btn-secondary">Lihat Olahan &amp; Resep</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-img-card">
+        <img src="bebek-hero.jpg" alt="Telur Bebek Biru BlueDuck SmartCuring" onerror="this.src='telur-biru.jpg'">
+      </div>
+      <div class="floating-egg-badge">
+        <div class="egg-icon-circle"></div>
+        <div>
+          <strong style="display:block; font-size:14px; color:var(--green-dark);">100% Telur Bebek Biru</strong>
+          <span style="font-size:12px; color:var(--text-muted);">Kuning Jingga Masir &amp; Berminyak</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURE STRIP ================= -->
+  <div class="strip-wrapper">
+    <div class="feature-strip">
+      <div class="strip-item">
+        <div class="strip-icon">🥚</div>
+        <div>
+          <h4>Cangkang Biru Asli</h4>
+          <p>Pori-pori seragam menyerap garam merata</p>
+        </div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon">🌡️</div>
+        <div>
+          <h4>Suhu &amp; TDS Terukur</h4>
+          <p>Direndam presisi 7 hari di suhu 33°C–40°C</p>
+        </div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon">🍳</div>
+        <div>
+          <h4>Masir &amp; Berminyak</h4>
+          <p>Tekstur kuning telur berpasir lembut</p>
+        </div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon">🌿</div>
+        <div>
+          <h4>Garam Grosok Alami</h4>
+          <p>Tanpa bahan pengawet kimia tambahan</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TENTANG TELUR BEBEK BIRU ================= -->
+  <section class="about-section" id="tentang">
+    <div class="about-grid-imgs">
+      <img src="telur-biru.jpg" alt="Telur Bebek Cangkang Biru Segar">
+      <img src="telur-asin.jpg" alt="Belahan Telur Asin Masir Berminyak">
+    </div>
+
+    <div class="about-text">
+      <div class="section-kicker">KEUNGGULAN PRODUK KAMI</div>
+      <h2>Mengapa Telur Bebek Biru BlueDuck Lebih Gurih &amp; Masir?</h2>
+      <p>
+        Telur bebek cangkang biru memiliki kandungan lemak kuning telur yang lebih tinggi serta struktur pori cangkang yang ideal untuk proses osmosis larutan garam.
+      </p>
+      <ul class="check-list">
+        <li><span>✓</span> Takaran air dan garam grosok ditakar otomatis sesuai jumlah butir</li>
+        <li><span>✓</span> Rasa asin seimbang, tidak menyengat di tenggorokan</li>
+        <li><span>✓</span> Tersedia pilihan matang rebus siap santap maupun mentah siap olah</li>
+      </ul>
+      <a href="#belanja" class="btn-primary">Pilih Paket Pemesanan</a>
+    </div>
+  </section>
+
+  <!-- ================= OLAHAN & RESEP ================= -->
+  <section class="recipes-section" id="resep">
+    <div class="section-header-center">
+      <div class="section-kicker">INSPIRASI KULINER NUSANTARA</div>
+      <h2>Olahan &amp; Resep Telur Bebek Asin</h2>
+      <p style="color:var(--text-muted); font-size:14.5px;">Klik tombol resep pada setiap hidangan untuk melihat takaran bumbu dan cara memasaknya.</p>
+    </div>
+
+    <div class="cards-4">
+      <div class="recipe-card">
+        <img src="udang.jpg" alt="Udang Goreng Saus Telur Asin">
+        <div class="recipe-body">
+          <div>
+            <h3>Udang Saus Telur Asin</h3>
+            <p>Udang renyah berbalut saus kuning telur asin creamy dengan aroma daun kari dan cabai.</p>
+          </div>
+          <button class="btn-recipe" onclick="openRecipe('udang')">Lihat Resep Lengkap</button>
         </div>
       </div>
 
-      <div class="hero-image-wrap">
-        <img src="bebek-hero.jpg" alt="Telur Bebek Biru BlueDuck SmartCuring" onerror="this.src='telur-biru.jpg'" />
-        <div class="hero-img-caption">
-          <span>✓ 100% Telur Bebek Biru Asli</span>
-          <span>✓ Kuning Jingga Masir &amp; Berminyak</span>
+      <div class="recipe-card">
+        <img src="botokan.jpg" alt="Botok Pepes Telur Asin">
+        <div class="recipe-body">
+          <div>
+            <h3>Botok &amp; Pepes Telur Asin</h3>
+            <p>Telur asin mentah dikukus bersama kelapa parut muda, kemangi, dan bumbu rempah.</p>
+          </div>
+          <button class="btn-recipe" onclick="openRecipe('botok')">Lihat Resep Lengkap</button>
         </div>
       </div>
-    </section>
 
-    <!-- ================= OLAHAN & RESEP DENGAN FOTO HIDANGAN NYATA ================= -->
-    <section class="section-block" id="olahan-resep">
-      <div class="eyebrow">INSPIRASI MENU &amp; SAJIAN</div>
-      <h2 class="section-title">Olahan &amp; Resep Telur Bebek Asin</h2>
-      <p class="section-sub">Kreasi hidangan rumahan maupun menu usaha kuliner berbahan dasar telur bebek asin BlueDuck.</p>
-
-      <div class="grid-cards">
-        <article class="photo-card">
-          <img class="card-img" src="udang.jpg" alt="Udang dan Ayam Saus Telur Asin" />
-          <div class="card-body">
-            <div>
-              <span class="tag-label">MENU FAVORIT</span>
-              <h3>Udang &amp; Ayam Saus Telur Asin</h3>
-              <p>Haluskan 3 butir kuning telur asin matang, tumis bersama mentega, daun kari, dan irisan cabai merah hingga berbuih gurih.</p>
-            </div>
+      <div class="recipe-card">
+        <img src="nasgor.jpg" alt="Nasi Goreng Kuning Telur Asin">
+        <div class="recipe-body">
+          <div>
+            <h3>Nasi Goreng Telur Asin</h3>
+            <p>Nasi goreng gurih dengan balutan kuning telur asin masir, udang, dan irisan daun bawang.</p>
           </div>
-        </article>
-
-        <article class="photo-card">
-          <img class="card-img" src="botokan.jpg" alt="Botok dan Pepes Telur Asin" />
-          <div class="card-body">
-            <div>
-              <span class="tag-label">LAUK NUSANTARA</span>
-              <h3>Botok &amp; Pepes Telur Asin</h3>
-              <p>Padukan telur asin mentah utuh dengan kelapa parut muda, kemangi segar, dan bumbu halus lalu kukus dalam balutan daun pisang.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="photo-card">
-          <img class="card-img" src="nasgor.jpg" alt="Nasi Goreng Kuning Telur Asin" />
-          <div class="card-body">
-            <div>
-              <span class="tag-label">SAJIAN PRAKTIS</span>
-              <h3>Nasi Goreng Kuning Telur Asin</h3>
-              <p>Tumis bawang putih dan kuning telur asin yang dihancurkan hingga harum, masukkan nasi putih, udang, dan daun bawang.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="photo-card">
-          <img class="card-img" src="pasta.jpg" alt="Pasta Creamy Saus Telur Asin" />
-          <div class="card-body">
-            <div>
-              <span class="tag-label">KREASI MODERN</span>
-              <h3>Pasta Creamy Saus Telur Asin</h3>
-              <p>Lelehkan kuning telur asin masir bersama susu cair dan keju parmesan untuk saus pasta gurih lembut bercita rasa Nusantara.</p>
-            </div>
-          </div>
-        </article>
+          <button class="btn-recipe" onclick="openRecipe('nasgor')">Lihat Resep Lengkap</button>
+        </div>
       </div>
-    </section>
 
-    <!-- ================= DAFTAR HARGA & BELI DENGAN FOTO PRODUK NYATA ================= -->
-    <section class="section-block" id="daftar-harga">
-      <div class="eyebrow">PEMESANAN LANGSUNG DARI PRODUSEN</div>
-      <h2 class="section-title">Daftar Harga &amp; Beli Telur Asin</h2>
-      <p class="section-sub">Pilih paket sesuai kebutuhan keluarga, hantaran oleh-oleh, maupun pasokan rutin warung dan katering.</p>
+      <div class="recipe-card">
+        <img src="pasta.jpg" alt="Spaghetti Creamy Telur Asin">
+        <div class="recipe-body">
+          <div>
+            <h3>Pasta Creamy Telur Asin</h3>
+            <p>Perpaduan pasta al dente dengan saus kuning telur asin gurih dan taburan keju.</p>
+          </div>
+          <button class="btn-recipe" onclick="openRecipe('pasta')">Lihat Resep Lengkap</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <div class="grid-cards">
-        <article class="photo-card">
-          <img class="card-img" src="telur-asin.jpg" alt="Telur Asin Matang Masir Isi 6 Butir" />
-          <div class="card-body">
-            <div>
-              <span class="tag-label">PAKET KELUARGA</span>
-              <h3>Telur Asin Masir Matang (6 Butir)</h3>
-              <p>Telur bebek biru matang kukus siap santap, kuning jingga pekat &amp; berminyak dalam kemasan mika aman.</p>
-              <div class="price-row">
-                <span class="price-amount">Rp 27.000</span>
-                <span class="price-unit">/ box (6 butir)</span>
+  <!-- ================= DAFTAR HARGA & KERANJANG BELANJA ================= -->
+  <section class="shop-section" id="belanja">
+    <div class="shop-container">
+      <div class="shop-header">
+        <h2>Daftar Harga &amp; Pemesanan Langsung</h2>
+        <p>Pilih varian telur bebek asin matang atau mentah, lalu kirim pesanan langsung melalui WhatsApp.</p>
+      </div>
+
+      <div class="shop-grid">
+        <div class="shop-price-list">
+          <div class="price-item">
+            <div class="price-item-left">
+              <div class="egg-mini"></div>
+              <div class="price-item-info">
+                <h4>Telur Asin Matang Rebus (Isi 6 Butir)</h4>
+                <p>Siap santap • Kuning jingga pekat &amp; masir</p>
               </div>
             </div>
-            <button class="btn-green" style="width:100%;" onclick="addToCart('Telur Asin Masir Matang (6 Butir)', 27000)">+ Tambah ke Keranjang</button>
+            <div class="price-item-right">
+              <span class="price-value">Rp 27.000</span>
+              <button class="btn-add-item" onclick="addCartItem('Telur Asin Matang (6 Butir)', 27000)">+ Tambah</button>
+            </div>
           </div>
-        </article>
 
-        <article class="photo-card">
-          <img class="card-img" src="telur-biru.jpg" alt="Telur Bebek Biru Asin Mentah Siap Olah" />
-          <div class="card-body">
-            <div>
-              <span class="tag-label">SIAP KUKUS / OLAH</span>
-              <h3>Telur Bebek Biru Asin Mentah (10 Butir)</h3>
-              <p>Cocok untuk dikukus segar di rumah atau bahan baku saus telur asin, botok, dan aneka masakan.</p>
-              <div class="price-row">
-                <span class="price-amount">Rp 42.000</span>
-                <span class="price-unit">/ box (10 butir)</span>
+          <div class="price-item">
+            <div class="price-item-left">
+              <div class="egg-mini"></div>
+              <div class="price-item-info">
+                <h4>Paket Hantaran Matang (Isi 10 Butir)</h4>
+                <p>Kemasan mika rapi • Cocok untuk oleh-oleh</p>
               </div>
             </div>
-            <button class="btn-green" style="width:100%;" onclick="addToCart('Telur Bebek Biru Asin Mentah (10 Butir)', 42000)">+ Tambah ke Keranjang</button>
+            <div class="price-item-right">
+              <span class="price-value">Rp 44.000</span>
+              <button class="btn-add-item" onclick="addCartItem('Paket Hantaran Matang (10 Butir)', 44000)">+ Tambah</button>
+            </div>
           </div>
-        </article>
 
-        <article class="photo-card">
-          <img class="card-img" src="bebek-hero.jpg" alt="Paket Mitra Katering 30 Butir" />
-          <div class="card-body">
-            <div>
-              <span class="tag-label">PAKET MITRA KULINER</span>
-              <h3>Paket Hantaran &amp; Katering (30 Butir)</h3>
-              <p>Tersedia varian matang rebus atau mentah segar dengan standar tingkat keasinan seragam.</p>
-              <div class="price-row">
-                <span class="price-amount">Rp 125.000</span>
-                <span class="price-unit">/ tray (30 butir)</span>
+          <div class="price-item">
+            <div class="price-item-left">
+              <div class="egg-mini raw"></div>
+              <div class="price-item-info">
+                <h4>Telur Bebek Biru Asin Mentah (Isi 10 Butir)</h4>
+                <p>Siap kukus sendiri atau bahan saus telur asin</p>
               </div>
             </div>
-            <button class="btn-green" style="width:100%;" onclick="addToCart('Paket Mitra Katering (30 Butir)', 125000)">+ Tambah ke Keranjang</button>
+            <div class="price-item-right">
+              <span class="price-value">Rp 42.000</span>
+              <button class="btn-add-item" onclick="addCartItem('Telur Asin Mentah (10 Butir)', 42000)">+ Tambah</button>
+            </div>
           </div>
-        </article>
+
+          <div class="price-item">
+            <div class="price-item-left">
+              <div class="egg-mini"></div>
+              <div class="price-item-info">
+                <h4>Paket Mitra Kuliner / Tray (Isi 30 Butir)</h4>
+                <p>Harga grosir untuk warung makan &amp; katering</p>
+              </div>
+            </div>
+            <div class="price-item-right">
+              <span class="price-value">Rp 125.000</span>
+              <button class="btn-add-item" onclick="addCartItem('Paket Tray Grosir (30 Butir)', 125000)">+ Tambah</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keranjang Belanja -->
+        <div class="cart-card">
+          <h3>🛒 Keranjang Pesanan Anda</h3>
+          <p class="cart-sub">Atur jumlah paket yang ingin dipesan di bawah ini</p>
+
+          <div id="cartItemsList"></div>
+
+          <div class="form-group">
+            <label>Nama Pemesan</label>
+            <input type="text" id="buyerName" placeholder="Contoh: Ibu Rina / Warung Makan Berkah">
+          </div>
+          <div class="form-group">
+            <label>Alamat Pengiriman / Catatan</label>
+            <textarea id="buyerAddress" rows="2" placeholder="Contoh: Jl. Ketintang Baru, Surabaya (Varian matang)"></textarea>
+          </div>
+
+          <div class="cart-total-box">
+            <span>Total Belanja:</span>
+            <span id="cartTotalPrice">Rp 0</span>
+          </div>
+
+          <button class="btn-wa-submit" onclick="sendWhatsAppOrder()">📲 Pesan Sekarang via WhatsApp</button>
+        </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <!-- ================= MODAL KERANJANG BELANJA ================= -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="cart-modal">
-      <div class="cart-header">
-        <h3 style="font-family: 'Playfair Display', serif; color: var(--green-dark);">🛒 Keranjang Belanja Anda</h3>
-        <button onclick="closeCartModal()" style="border:none; background:#f1f5f9; padding:5px 10px; border-radius:8px; font-weight:700; cursor:pointer;">✕</button>
-      </div>
-
-      <div id="cartItemsContainer"></div>
-
-      <div style="display:flex; justify-content:space-between; font-weight:700; font-size:15px; margin:16px 0; color:var(--green-dark);">
-        <span>Total Pembayaran:</span>
-        <span id="cartTotalText">Rp 0</span>
-      </div>
-
-      <button class="btn-green" style="width:100%;" onclick="checkoutOrder()">Konfirmasi Pesanan Sekarang</button>
+  <!-- ================= MODAL POP-UP RESEP ================= -->
+  <div class="modal-overlay" id="recipeModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeRecipe()">×</button>
+      <h3 class="modal-title" id="recipeTitle">Resep</h3>
+      <div class="recipe-details-title">Bahan Utama:</div>
+      <ul class="recipe-list" id="recipeIngredients"></ul>
+      <div class="recipe-details-title">Cara Memasak:</div>
+      <ol class="recipe-list" id="recipeSteps"></ol>
     </div>
   </div>
 
   <footer>
-    <strong>BlueDuck SmartCuring</strong> • Produksi Telur Bebek Asin Presisi Berbasis IoT
+    <strong>BlueDuck SmartCuring</strong> • Telur Bebek Biru Asin Masir &amp; Berminyak
   </footer>
 
   <script>
+    const recipesData = {
+      udang: {
+        title: "Udang Goreng Saus Telur Asin",
+        ingredients: [
+          "350 gram udang kupas bersih, lumuri jeruk nipis dan tepung maizena",
+          "3 butir kuning telur asin matang BlueDuck, haluskan",
+          "2 sdm mentega tawar & 3 siung bawang putih cincang",
+          "6 lembar daun kari & 2 buah cabai merah iris",
+          "50 ml susu cair full cream, sedikit gula dan kaldu jamur"
+        ],
+        steps: [
+          "Goreng udang berbalut tepung hingga keemasan, angkat dan tiriskan.",
+          "Lelehkan mentega, tumis bawang putih, daun kari, dan cabai hingga harum.",
+          "Masukkan kuning telur asin yang sudah dihaluskan, aduk hingga berbuih.",
+          "Tuang susu cair, bumbui sedikit gula, lalu masukkan udang dan aduk cepat."
+        ]
+      },
+      botok: {
+        title: "Botok & Pepes Telur Asin",
+        ingredients: [
+          "4 butir telur bebek asin mentah BlueDuck",
+          "1/2 butir kelapa parut agak muda",
+          "1 ikat daun kemangi & 2 buah tomat hijau potong",
+          "Bumbu halus: 5 bawang merah, 3 bawang putih, 2 kemiri, lengkuas, gula & sedikit garam",
+          "Daun pisang dan lidi untuk membungkus"
+        ],
+        steps: [
+          "Campur kelapa parut dengan bumbu halus, irisan tomat, dan daun kemangi.",
+          "Ambil selembar daun pisang, letakkan adonan kelapa lalu pecahkan 1 butir telur asin mentah di tengahnya.",
+          "Bungkus rapi dan semat dengan lidi, lalu kukus selama 35 menit hingga matang."
+        ]
+      },
+      nasgor: {
+        title: "Nasi Goreng Kuning Telur Asin",
+        ingredients: [
+          "2 piring nasi putih dingin",
+          "2 butir telur asin matang BlueDuck (pisahkan kuning & putihnya)",
+          "100 gram udang atau potongan ayam",
+          "3 siung bawang putih cincang & 1 batang daun bawang"
+        ],
+        steps: [
+          "Haluskan kuning telur asin dengan garpu, potong dadu putih telurnya.",
+          "Tumis bawang putih hingga harum, masukkan udang dan kuning telur asin hingga berbuih.",
+          "Masukkan nasi putih dan potongan putih telur asin, aduk rata dengan api besar."
+        ]
+      },
+      pasta: {
+        title: "Pasta Creamy Saus Telur Asin",
+        ingredients: [
+          "200 gram spaghetti atau fettuccine, rebus al dente",
+          "3 butir kuning telur asin matang BlueDuck, haluskan",
+          "150 ml susu cair & 30 gram keju parmesan parut",
+          "2 sdm mentega, 2 siung bawang putih cincang, dan lada hitam"
+        ],
+        steps: [
+          "Tumis bawang putih dengan mentega hingga wangi.",
+          "Masukkan kuning telur asin halus, aduk hingga berbusa lalu tuang susu cair.",
+          "Tambahkan keju parmesan dan lada hitam, masukkan pasta lalu aduk hingga saus mengental."
+        ]
+      }
+    };
+
+    function openRecipe(key) {
+      const r = recipesData[key];
+      if (!r) return;
+      document.getElementById("recipeTitle").textContent = r.title;
+      document.getElementById("recipeIngredients").innerHTML = r.ingredients.map(i => `<li>${i}</li>`).join("");
+      document.getElementById("recipeSteps").innerHTML = r.steps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("recipeModal").style.display = "flex";
+    }
+
+    function closeRecipe() {
+      document.getElementById("recipeModal").style.display = "none";
+    }
+
+    // Keranjang Belanja
     let cart = [];
 
-    function formatRupiah(angka) {
-      return "Rp " + angka.toLocaleString("id-ID");
+    function formatRupiah(n) {
+      return "Rp " + n.toLocaleString("id-ID");
     }
 
-    function addToCart(name, price) {
-      const existing = cart.find(item => item.name === name);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ name, price, qty: 1 });
-      }
-      updateCartBadge();
-      alert(`"${name}" berhasil ditambahkan ke keranjang!`);
+    function addCartItem(name, price) {
+      const found = cart.find(i => i.name === name);
+      if (found) found.qty += 1;
+      else cart.push({ name, price, qty: 1 });
+      renderCart();
     }
 
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      updateCartBadge();
-      renderCartModal();
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
     }
 
-    function updateCartBadge() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartBadge").textContent = totalQty;
-    }
+    function renderCart() {
+      const list = document.getElementById("cartItemsList");
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("navCartCount").textContent = totalQty;
 
-    function openCartModal() {
-      renderCartModal();
-      document.getElementById("cartModal").style.display = "flex";
-    }
-
-    function closeCartModal() {
-      document.getElementById("cartModal").style.display = "none";
-    }
-
-    function renderCartModal() {
-      const container = document.getElementById("cartItemsContainer");
       if (cart.length === 0) {
-        container.innerHTML = `<p style="font-size:13.5px; color:var(--text-muted); text-align:center; padding:18px 0;">Keranjang belanja masih kosong.</p>`;
-        document.getElementById("cartTotalText").textContent = "Rp 0";
+        list.innerHTML = `<p style="font-size:13px; color:var(--text-muted); padding:12px 0;">Keranjang masih kosong. Klik "+ Tambah" pada paket di samping.</p>`;
+        document.getElementById("cartTotalPrice").textContent = "Rp 0";
         return;
       }
 
       let total = 0;
-      container.innerHTML = cart.map((item, idx) => {
+      list.innerHTML = cart.map((item, idx) => {
         const sub = item.price * item.qty;
         total += sub;
         return `
           <div class="cart-item-row">
-            <div>
-              <strong>${item.name}</strong><br>
-              <span style="font-size:12px; color:var(--text-muted);">${item.qty} x ${formatRupiah(item.price)}</span>
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <p>${formatRupiah(item.price)} / paket</p>
             </div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <strong>${formatRupiah(sub)}</strong>
-              <button class="btn-remove-item" onclick="removeFromCart(${idx})">Hapus</button>
+            <div class="qty-control">
+              <button class="btn-qty" onclick="changeQty(${idx}, -1)">−</button>
+              <span class="qty-val">${item.qty}</span>
+              <button class="btn-qty" onclick="changeQty(${idx}, 1)">+</button>
             </div>
           </div>
         `;
       }).join("");
 
-      document.getElementById("cartTotalText").textContent = formatRupiah(total);
+      document.getElementById("cartTotalPrice").textContent = formatRupiah(total);
     }
 
-    function checkoutOrder() {
+    function sendWhatsAppOrder() {
       if (cart.length === 0) {
-        alert("Silakan pilih paket telur asin terlebih dahulu.");
+        alert("Silakan tambahkan minimal 1 paket telur asin ke keranjang.");
         return;
       }
-      alert("Terima kasih! Pesanan telur asin Anda telah dicatat.");
-      cart = [];
-      updateCartBadge();
-      closeCartModal();
+      const nama = document.getElementById("buyerName").value || "Pelanggan";
+      const alamat = document.getElementById("buyerAddress").value || "-";
+      let total = 0;
+      const rincian = cart.map(i => {
+        total += i.price * i.qty;
+        return `- ${i.name} (${i.qty}x) = ${formatRupiah(i.price * i.qty)}`;
+      }).join("%0A");
+
+      const pesan = `Halo BlueDuck SmartCuring, saya ingin memesan:%0A%0A${rincian}%0A%0ATotal: *${formatRupiah(total)}*%0ANama: ${encodeURIComponent(nama)}%0AAlamat: ${encodeURIComponent(alamat)}`;
+      window.open(`https://wa.me/6281234567890?text=${pesan}`, "_blank");
     }
+
+    renderCart();
   </script>
 </body>
 </html>
