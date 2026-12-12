@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlueDuck SmartCuring — Telur Bebek Biru, Olahan &amp; Pemesanan</title>
+  <title>BlueDuck SmartCuring — Telur Bebek Biru, Olahan &amp; Pemesanan Per Biji</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -438,7 +438,7 @@
       color: var(--white);
     }
 
-    /* Daftar Harga & Keranjang Belanja */
+    /* Daftar Harga & Keranjang Belanja Per Biji */
     .shop-section {
       background: var(--green-dark);
       color: var(--white);
@@ -472,13 +472,13 @@
     .shop-price-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
     .price-item {
       background: var(--white);
       color: var(--text-dark);
       border-radius: 16px;
-      padding: 16px 22px;
+      padding: 18px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -491,13 +491,16 @@
       gap: 14px;
     }
     .egg-mini {
-      width: 34px;
-      height: 42px;
+      width: 36px;
+      height: 44px;
       border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
       background: radial-gradient(circle at 35% 30%, #eff6ff, #93c5fd 70%, #60a5fa);
       flex-shrink: 0;
     }
-    .egg-mini.raw {
+    .egg-mini.grade-b {
+      background: radial-gradient(circle at 35% 30%, #ecfdf5, #6ee7b7 70%, #10b981);
+    }
+    .egg-mini.grade-c {
       background: radial-gradient(circle at 35% 30%, #fefce8, #fde047 75%, #eab308);
     }
     .price-item-info h4 {
@@ -515,7 +518,7 @@
       gap: 14px;
     }
     .price-value {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--green-dark);
       white-space: nowrap;
@@ -524,7 +527,7 @@
       background: var(--green-dark);
       color: var(--white);
       border: none;
-      padding: 9px 14px;
+      padding: 9px 15px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
@@ -584,7 +587,7 @@
     .qty-val {
       font-weight: 800;
       font-size: 14px;
-      width: 22px;
+      min-width: 26px;
       text-align: center;
     }
     .form-group { margin-top: 14px; }
@@ -785,9 +788,9 @@
       <ul class="check-list">
         <li><span>✓</span> Takaran air dan garam grosok ditakar otomatis sesuai jumlah butir</li>
         <li><span>✓</span> Rasa asin seimbang, tidak menyengat di tenggorokan</li>
-        <li><span>✓</span> Tersedia pilihan matang rebus siap santap maupun mentah siap olah</li>
+        <li><span>✓</span> Tersedia pilihan grade Jenis A, Jenis B, dan Jenis C per biji</li>
       </ul>
-      <a href="#belanja" class="btn-primary">Pilih Paket Pemesanan</a>
+      <a href="#belanja" class="btn-primary">Pilih Telur Per Biji</a>
     </div>
   </section>
 
@@ -846,69 +849,58 @@
     </div>
   </section>
 
-  <!-- ================= DAFTAR HARGA & KERANJANG BELANJA ================= -->
+  <!-- ================= DAFTAR HARGA & PEMESANAN PER BIJI ================= -->
   <section class="shop-section" id="belanja">
     <div class="shop-container">
       <div class="shop-header">
-        <h2>Daftar Harga &amp; Pemesanan Langsung</h2>
-        <p>Pilih varian telur bebek asin matang atau mentah, lalu kirim pesanan langsung melalui WhatsApp.</p>
+        <h2>Daftar Harga &amp; Pemesanan Per Biji</h2>
+        <p>Pilih grade telur asin satuan sesuai selera Anda, lalu atur jumlah butir di keranjang sebelum pesan via WhatsApp.</p>
       </div>
 
       <div class="shop-grid">
         <div class="shop-price-list">
+          <!-- JENIS A -->
           <div class="price-item">
             <div class="price-item-left">
               <div class="egg-mini"></div>
               <div class="price-item-info">
-                <h4>Telur Asin Matang Rebus (Isi 6 Butir)</h4>
-                <p>Siap santap • Kuning jingga pekat &amp; masir</p>
+                <h4>Telur Asin Jenis A (Per Biji)</h4>
+                <p>Grade Super • Ukuran besar, kuning jingga pekat &amp; sangat masir</p>
               </div>
             </div>
             <div class="price-item-right">
-              <span class="price-value">Rp 27.000</span>
-              <button class="btn-add-item" onclick="addCartItem('Telur Asin Matang (6 Butir)', 27000)">+ Tambah</button>
+              <span class="price-value">Rp 5.000 <small style="font-weight:600; font-size:12px;">/ biji</small></span>
+              <button class="btn-add-item" onclick="addCartItem('Telur Asin Jenis A', 5000)">+ Tambah</button>
             </div>
           </div>
 
+          <!-- JENIS B -->
           <div class="price-item">
             <div class="price-item-left">
-              <div class="egg-mini"></div>
+              <div class="egg-mini grade-b"></div>
               <div class="price-item-info">
-                <h4>Paket Hantaran Matang (Isi 10 Butir)</h4>
-                <p>Kemasan mika rapi • Cocok untuk oleh-oleh</p>
+                <h4>Telur Asin Jenis B (Per Biji)</h4>
+                <p>Grade Standar • Ukuran sedang, kuning masir &amp; gurih pas</p>
               </div>
             </div>
             <div class="price-item-right">
-              <span class="price-value">Rp 44.000</span>
-              <button class="btn-add-item" onclick="addCartItem('Paket Hantaran Matang (10 Butir)', 44000)">+ Tambah</button>
+              <span class="price-value">Rp 4.000 <small style="font-weight:600; font-size:12px;">/ biji</small></span>
+              <button class="btn-add-item" onclick="addCartItem('Telur Asin Jenis B', 4000)">+ Tambah</button>
             </div>
           </div>
 
+          <!-- JENIS C -->
           <div class="price-item">
             <div class="price-item-left">
-              <div class="egg-mini raw"></div>
+              <div class="egg-mini grade-c"></div>
               <div class="price-item-info">
-                <h4>Telur Bebek Biru Asin Mentah (Isi 10 Butir)</h4>
-                <p>Siap kukus sendiri atau bahan saus telur asin</p>
+                <h4>Telur Asin Jenis C (Per Biji)</h4>
+                <p>Grade Ekonomis • Ukuran reguler, cocok untuk lauk &amp; olahan masakan</p>
               </div>
             </div>
             <div class="price-item-right">
-              <span class="price-value">Rp 42.000</span>
-              <button class="btn-add-item" onclick="addCartItem('Telur Asin Mentah (10 Butir)', 42000)">+ Tambah</button>
-            </div>
-          </div>
-
-          <div class="price-item">
-            <div class="price-item-left">
-              <div class="egg-mini"></div>
-              <div class="price-item-info">
-                <h4>Paket Mitra Kuliner / Tray (Isi 30 Butir)</h4>
-                <p>Harga grosir untuk warung makan &amp; katering</p>
-              </div>
-            </div>
-            <div class="price-item-right">
-              <span class="price-value">Rp 125.000</span>
-              <button class="btn-add-item" onclick="addCartItem('Paket Tray Grosir (30 Butir)', 125000)">+ Tambah</button>
+              <span class="price-value">Rp 3.000 <small style="font-weight:600; font-size:12px;">/ biji</small></span>
+              <button class="btn-add-item" onclick="addCartItem('Telur Asin Jenis C', 3000)">+ Tambah</button>
             </div>
           </div>
         </div>
@@ -916,7 +908,7 @@
         <!-- Keranjang Belanja -->
         <div class="cart-card">
           <h3>🛒 Keranjang Pesanan Anda</h3>
-          <p class="cart-sub">Atur jumlah paket yang ingin dipesan di bawah ini</p>
+          <p class="cart-sub">Atur jumlah biji telur yang ingin dipesan menggunakan tombol + dan −</p>
 
           <div id="cartItemsList"></div>
 
@@ -925,8 +917,8 @@
             <input type="text" id="buyerName" placeholder="Contoh: Ibu Rina / Warung Makan Berkah">
           </div>
           <div class="form-group">
-            <label>Alamat Pengiriman / Catatan</label>
-            <textarea id="buyerAddress" rows="2" placeholder="Contoh: Jl. Ketintang Baru, Surabaya (Varian matang)"></textarea>
+            <label>Alamat Pengiriman / Catatan (Matang / Mentah)</label>
+            <textarea id="buyerAddress" rows="2" placeholder="Contoh: Jl. Ketintang Baru, Surabaya (Pesan matang rebus)"></textarea>
           </div>
 
           <div class="cart-total-box">
@@ -1032,7 +1024,7 @@
       document.getElementById("recipeModal").style.display = "none";
     }
 
-    // Keranjang Belanja
+    // Keranjang Belanja Per Biji
     let cart = [];
 
     function formatRupiah(n) {
@@ -1058,7 +1050,7 @@
       document.getElementById("navCartCount").textContent = totalQty;
 
       if (cart.length === 0) {
-        list.innerHTML = `<p style="font-size:13px; color:var(--text-muted); padding:12px 0;">Keranjang masih kosong. Klik "+ Tambah" pada paket di samping.</p>`;
+        list.innerHTML = `<p style="font-size:13px; color:var(--text-muted); padding:12px 0;">Keranjang masih kosong. Klik "+ Tambah" pada jenis telur di samping.</p>`;
         document.getElementById("cartTotalPrice").textContent = "Rp 0";
         return;
       }
@@ -1071,7 +1063,7 @@
           <div class="cart-item-row">
             <div class="cart-item-info">
               <h4>${item.name}</h4>
-              <p>${formatRupiah(item.price)} / paket</p>
+              <p>${formatRupiah(item.price)} / biji</p>
             </div>
             <div class="qty-control">
               <button class="btn-qty" onclick="changeQty(${idx}, -1)">−</button>
@@ -1087,7 +1079,7 @@
 
     function sendWhatsAppOrder() {
       if (cart.length === 0) {
-        alert("Silakan tambahkan minimal 1 paket telur asin ke keranjang.");
+        alert("Silakan tambahkan minimal 1 biji telur asin ke keranjang.");
         return;
       }
       const nama = document.getElementById("buyerName").value || "Pelanggan";
@@ -1095,7 +1087,7 @@
       let total = 0;
       const rincian = cart.map(i => {
         total += i.price * i.qty;
-        return `- ${i.name} (${i.qty}x) = ${formatRupiah(i.price * i.qty)}`;
+        return `- ${i.name} (${i.qty} biji) = ${formatRupiah(i.price * i.qty)}`;
       }).join("%0A");
 
       const pesan = `Halo BlueDuck SmartCuring, saya ingin memesan:%0A%0A${rincian}%0A%0ATotal: *${formatRupiah(total)}*%0ANama: ${encodeURIComponent(nama)}%0AAlamat: ${encodeURIComponent(alamat)}`;
