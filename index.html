@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlueDuck SmartCuring — Telur Bebek Biru, Olahan &amp; Pemesanan Per Biji</title>
+  <title>BlueDuck SmartCuring — Telur Bebek Biru &amp; Portal Pedagang</title>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -12,11 +14,17 @@
       --green-dark: #1b4332;
       --green-mid: #2d6a4f;
       --green-soft: #d8f3dc;
-      --duck-blue: #3b82f6;
+      --blue-primary: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #eff6ff;
+      --blue-border: #93c5fd;
       --accent-gold: #fde047;
       --text-dark: #1f2937;
       --text-muted: #4b5563;
       --white: #ffffff;
+      --border-light: #e2e6e1;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,19 +38,19 @@
 
     h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
 
-    /* Navbar */
+    /* ================= NAVBAR ================= */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(250, 247, 240, 0.96);
+      z-index: 60;
+      background: rgba(250, 247, 240, 0.97);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(27, 67, 50, 0.12);
+      border-bottom: 3px solid var(--green-dark);
     }
     .nav-container {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -57,7 +65,7 @@
       font-size: 17px;
       color: var(--green-dark);
       text-decoration: none;
-      flex-shrink: 0;
+      cursor: pointer;
     }
     .logo-badge {
       width: 34px;
@@ -85,14 +93,14 @@
       font-size: 13.5px;
       transition: color 0.2s;
       white-space: nowrap;
+      cursor: pointer;
     }
     nav a:hover { color: var(--green-mid); }
 
-    /* Tombol Login Pedagang di Navbar */
     .nav-merchant-pill {
-      background: #0284c7;
+      background: var(--blue-primary);
       color: #ffffff !important;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       font-weight: 700 !important;
       border: 1px solid #38bdf8;
@@ -100,12 +108,8 @@
       align-items: center;
       gap: 6px;
       box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
-      transition: background 0.2s, transform 0.15s;
     }
-    .nav-merchant-pill:hover {
-      background: #0369a1;
-      transform: translateY(-1px);
-    }
+    .nav-merchant-pill:hover { background: var(--blue-dark); }
 
     .btn-cart-nav {
       background: var(--green-dark);
@@ -118,13 +122,6 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.2s, background 0.2s;
-      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.25);
-      flex-shrink: 0;
-    }
-    .btn-cart-nav:hover {
-      background: var(--green-mid);
-      transform: translateY(-1px);
     }
     .cart-badge-count {
       background: var(--accent-gold);
@@ -135,11 +132,23 @@
       font-weight: 800;
     }
 
-    /* Hero Section */
+    .btn-logout-nav {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .btn-logout-nav:hover { background: var(--danger-soft); color: var(--danger-text); }
+
+    /* ================= TAMPILAN 1: TOKO PEMBELI ================= */
     .hero {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 48px 24px 36px;
+      padding: 46px 24px 36px;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 44px;
@@ -157,64 +166,40 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.5px;
       text-transform: uppercase;
       margin-bottom: 18px;
     }
-    .hero h1 {
-      font-size: 44px;
-      line-height: 1.15;
-      color: var(--green-dark);
-      margin-bottom: 18px;
-    }
-    .hero p {
-      font-size: 16px;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-      max-width: 520px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
+    .hero h1 { font-size: 44px; line-height: 1.15; color: var(--green-dark); margin-bottom: 18px; }
+    .hero p { font-size: 16px; color: var(--text-muted); margin-bottom: 28px; max-width: 520px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
     .btn-primary {
       background: var(--green-dark);
       color: var(--white);
-      padding: 14px 26px;
+      padding: 13px 24px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 10px 22px rgba(27, 67, 50, 0.25);
+      gap: 8px;
       border: none;
       cursor: pointer;
-      transition: all 0.2s;
     }
-    .btn-primary:hover {
-      background: var(--green-mid);
-      transform: translateY(-2px);
-    }
+    .btn-primary:hover { background: var(--green-mid); }
+
     .btn-secondary {
       background: var(--white);
       color: var(--green-dark);
       border: 1.5px solid rgba(27, 67, 50, 0.25);
-      padding: 14px 24px;
+      padding: 13px 22px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       text-decoration: none;
-      transition: all 0.2s;
-    }
-    .btn-secondary:hover {
-      border-color: var(--green-dark);
-      background: var(--bg-sand);
     }
 
-    /* Foto Asli Hero */
     .hero-visual { position: relative; }
     .hero-img-card {
       border-radius: 24px;
@@ -223,12 +208,7 @@
       border: 6px solid var(--white);
       background: linear-gradient(135deg, #dcfce7, #fef9c3);
     }
-    .hero-img-card img {
-      width: 100%;
-      height: 400px;
-      object-fit: cover;
-      display: block;
-    }
+    .hero-img-card img { width: 100%; height: 400px; object-fit: cover; display: block; }
     .floating-egg-badge {
       position: absolute;
       bottom: -16px;
@@ -247,16 +227,10 @@
       height: 48px;
       background: radial-gradient(circle at 35% 30%, #eff6ff, #93c5fd 70%, #60a5fa);
       border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      box-shadow: inset -4px -4px 8px rgba(30, 64, 175, 0.15);
       flex-shrink: 0;
     }
 
-    /* Feature Strip */
-    .strip-wrapper {
-      max-width: 1180px;
-      margin: 28px auto 60px;
-      padding: 0 24px;
-    }
+    .strip-wrapper { max-width: 1180px; margin: 28px auto 60px; padding: 0 24px; }
     .feature-strip {
       background: var(--white);
       border-radius: 18px;
@@ -265,14 +239,9 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
       box-shadow: 0 10px 30px rgba(27, 67, 50, 0.06);
-      border: 1px solid rgba(27, 67, 50, 0.08);
     }
     @media (max-width: 860px) { .feature-strip { grid-template-columns: repeat(2, 1fr); } }
-    .strip-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .strip-item { display: flex; align-items: center; gap: 14px; }
     .strip-icon {
       width: 46px;
       height: 46px;
@@ -288,7 +257,6 @@
     .strip-item h4 { font-size: 14px; color: var(--green-dark); font-weight: 800; }
     .strip-item p { font-size: 12px; color: var(--text-muted); }
 
-    /* About Section */
     .about-section {
       max-width: 1180px;
       margin: 0 auto 70px;
@@ -299,11 +267,7 @@
       align-items: center;
     }
     @media (max-width: 860px) { .about-section { grid-template-columns: 1fr; } }
-    .about-grid-imgs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
+    .about-grid-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .about-grid-imgs img {
       width: 100%;
       height: 240px;
@@ -311,42 +275,13 @@
       border-radius: 18px;
       border: 4px solid var(--white);
       box-shadow: 0 10px 24px rgba(0,0,0,0.08);
-      background: #e5e7eb;
     }
     .about-grid-imgs img:first-child { margin-top: 24px; }
-    .section-kicker {
-      color: var(--green-mid);
-      font-weight: 800;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-    }
-    .about-text h2 {
-      font-size: 34px;
-      color: var(--green-dark);
-      margin-bottom: 16px;
-      line-height: 1.2;
-    }
-    .about-text p {
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      font-size: 15px;
-    }
-    .check-list {
-      list-style: none;
-      margin: 18px 0 26px;
-      display: grid;
-      gap: 10px;
-    }
-    .check-list li {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-dark);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .section-kicker { color: var(--green-mid); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .about-text h2 { font-size: 34px; color: var(--green-dark); margin-bottom: 16px; line-height: 1.2; }
+    .about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 15px; }
+    .check-list { list-style: none; margin: 18px 0 26px; display: grid; gap: 10px; }
+    .check-list li { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
     .check-list span {
       background: var(--green-dark);
       color: white;
@@ -360,27 +295,10 @@
       flex-shrink: 0;
     }
 
-    /* Olahan Kuliner Section */
-    .recipes-section {
-      max-width: 1180px;
-      margin: 0 auto 75px;
-      padding: 0 24px;
-    }
-    .section-header-center {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 40px;
-    }
-    .section-header-center h2 {
-      font-size: 34px;
-      color: var(--green-dark);
-      margin-bottom: 10px;
-    }
-    .cards-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
+    .recipes-section { max-width: 1180px; margin: 0 auto 75px; padding: 0 24px; }
+    .section-header-center { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+    .section-header-center h2 { font-size: 34px; color: var(--green-dark); margin-bottom: 10px; }
+    .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     @media (max-width: 960px) { .cards-4 { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .cards-4 { grid-template-columns: 1fr; } }
 
@@ -392,35 +310,11 @@
       box-shadow: 0 10px 25px rgba(0,0,0,0.05);
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s ease;
     }
-    .recipe-card:hover { transform: translateY(-5px); }
-    .recipe-card img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      display: block;
-      background: #e5e7eb;
-    }
-    .recipe-body {
-      padding: 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .recipe-body h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--green-dark);
-      margin-bottom: 8px;
-    }
-    .recipe-body p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
+    .recipe-card img { width: 100%; height: 175px; object-fit: cover; display: block; }
+    .recipe-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .recipe-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; color: var(--green-dark); margin-bottom: 8px; }
+    .recipe-body p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
     .btn-recipe {
       background: var(--bg-cream);
       color: var(--green-dark);
@@ -430,50 +324,19 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      text-align: center;
-      transition: all 0.2s;
     }
-    .btn-recipe:hover {
-      background: var(--green-dark);
-      color: var(--white);
-    }
+    .btn-recipe:hover { background: var(--green-dark); color: var(--white); }
 
-    /* Daftar Harga & Keranjang Belanja Per Biji */
-    .shop-section {
-      background: var(--green-dark);
-      color: var(--white);
-      padding: 64px 24px;
-    }
-    .shop-container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-    .shop-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 40px;
-    }
-    .shop-header h2 {
-      font-size: 36px;
-      margin-bottom: 10px;
-    }
-    .shop-header p {
-      color: #a7f3d0;
-      font-size: 15px;
-    }
-    .shop-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: start;
-    }
+    /* Daftar Harga Per Biji */
+    .shop-section { background: var(--green-dark); color: var(--white); padding: 64px 24px; }
+    .shop-container { max-width: 1180px; margin: 0 auto; }
+    .shop-header { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    .shop-header h2 { font-size: 36px; margin-bottom: 10px; }
+    .shop-header p { color: #a7f3d0; font-size: 15px; }
+    .shop-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: start; }
     @media (max-width: 860px) { .shop-grid { grid-template-columns: 1fr; } }
 
-    .shop-price-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .shop-price-list { display: flex; flex-direction: column; gap: 16px; }
     .price-item {
       background: var(--white);
       color: var(--text-dark);
@@ -483,13 +346,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
     }
-    .price-item-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .price-item-left { display: flex; align-items: center; gap: 14px; }
     .egg-mini {
       width: 36px;
       height: 44px;
@@ -497,32 +355,12 @@
       background: radial-gradient(circle at 35% 30%, #eff6ff, #93c5fd 70%, #60a5fa);
       flex-shrink: 0;
     }
-    .egg-mini.grade-b {
-      background: radial-gradient(circle at 35% 30%, #ecfdf5, #6ee7b7 70%, #10b981);
-    }
-    .egg-mini.grade-c {
-      background: radial-gradient(circle at 35% 30%, #fefce8, #fde047 75%, #eab308);
-    }
-    .price-item-info h4 {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--green-dark);
-    }
-    .price-item-info p {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-    .price-item-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .price-value {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--green-dark);
-      white-space: nowrap;
-    }
+    .egg-mini.grade-b { background: radial-gradient(circle at 35% 30%, #ecfdf5, #6ee7b7 70%, #10b981); }
+    .egg-mini.grade-c { background: radial-gradient(circle at 35% 30%, #fefce8, #fde047 75%, #eab308); }
+    .price-item-info h4 { font-size: 16px; font-weight: 800; color: var(--green-dark); }
+    .price-item-info p { font-size: 12.5px; color: var(--text-muted); }
+    .price-item-right { display: flex; align-items: center; gap: 14px; }
+    .price-value { font-size: 16.5px; font-weight: 800; color: var(--green-dark); white-space: nowrap; }
     .btn-add-item {
       background: var(--green-dark);
       color: var(--white);
@@ -532,43 +370,13 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s;
     }
-    .btn-add-item:hover { background: var(--green-mid); }
 
-    /* Live Cart Box */
-    .cart-card {
-      background: var(--white);
-      color: var(--text-dark);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-    }
-    .cart-card h3 {
-      font-size: 22px;
-      color: var(--green-dark);
-      margin-bottom: 6px;
-    }
-    .cart-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-    .cart-item-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--bg-sand);
-      padding: 11px 0;
-    }
-    .cart-item-info h4 { font-size: 14px; color: var(--text-dark); }
-    .cart-item-info p { font-size: 12px; color: var(--text-muted); }
-    .qty-control {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .cart-card { background: var(--white); color: var(--text-dark); border-radius: 22px; padding: 28px; }
+    .cart-card h3 { font-size: 22px; color: var(--green-dark); margin-bottom: 6px; }
+    .cart-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .cart-item-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--bg-sand); padding: 11px 0; }
+    .qty-control { display: flex; align-items: center; gap: 10px; }
     .btn-qty {
       width: 28px;
       height: 28px;
@@ -576,33 +384,16 @@
       border: 1.5px solid var(--green-dark);
       background: var(--white);
       color: var(--green-dark);
-      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .btn-qty:hover { background: var(--green-soft); }
-    .qty-val {
-      font-weight: 800;
-      font-size: 14px;
-      min-width: 26px;
-      text-align: center;
-    }
-    .form-group { margin-top: 14px; }
-    .form-group label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 5px;
-    }
-    .form-group input, .form-group textarea {
+    .form-group { margin-top: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--green-dark); margin-bottom: 5px; }
+    .form-control {
       width: 100%;
       padding: 9px 12px;
       border-radius: 8px;
-      border: 1.5px solid rgba(27, 67, 50, 0.2);
+      border: 1.5px solid rgba(27, 67, 50, 0.22);
       font-family: inherit;
       font-size: 13.5px;
       background: var(--white);
@@ -614,13 +405,11 @@
       margin-top: 16px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-weight: 800;
       color: var(--green-dark);
       border: 1.5px dashed var(--green-dark);
     }
     .btn-wa-submit {
-      display: block;
       width: 100%;
       background: #16a34a;
       color: var(--white);
@@ -631,316 +420,658 @@
       font-weight: 800;
       cursor: pointer;
       margin-top: 16px;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
     }
-    .btn-wa-submit:hover { background: #15803d; }
 
-    /* Modal Resep */
+    /* ================= TAMPILAN 2: GERBANG LOGIN PEDAGANG ================= */
+    #merchantLoginView {
+      display: none;
+      min-height: calc(100vh - 68px);
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .login-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 36px 32px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 14px 36px rgba(27, 67, 50, 0.1);
+    }
+    .login-error-alert {
+      display: none;
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border: 1px solid #fca5a5;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* ================= TAMPILAN 3: DASHBOARD PEDAGANG ================= */
+    #merchantDashboardView {
+      display: none;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .mqtt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .dot-status { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; }
+    .dot-online { background: #10b981; }
+
+    .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 960px) { .dash-grid { grid-template-columns: 1fr; } }
+
+    .card-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .card-box h3 { font-size: 21px; color: var(--green-dark); margin-bottom: 6px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .auto-calc-preview {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #1e3a8a;
+      margin: 12px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .batch-item {
+      background: #f3faf5;
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-done { background: #16a34a; color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .badge-3d { background: var(--blue-primary); color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .mini-pill {
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 4px;
+    }
+    .batch-actions { display: flex; flex-direction: column; gap: 6px; min-width: 140px; }
+    .btn-act {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+    }
+    .btn-3d { background: #1d4ed8; color: #fff; }
+    .btn-hasil { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .btn-kuis { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+    .btn-hapus { background: var(--danger-soft); color: var(--danger-text); }
+
+    /* Kalender */
+    .cal-header {
+      background: #f4f5f0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .cal-nav-btn { background: var(--green-dark); color: #fff; border: none; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-day-name { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+    .cal-cell {
+      background: #f8f8f6;
+      border: 1px solid #ecece8;
+      border-radius: 10px;
+      min-height: 50px;
+      padding: 4px 2px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-cell.empty { background: transparent; border: none; }
+    .cal-cell.start-rendam { background: var(--blue-soft); border: 2px solid #3b82f6; color: #1d4ed8; }
+    .cal-cell.angkat-panen { background: var(--green-soft); border: 2px solid #16a34a; color: #15803d; }
+    .cal-tag { font-size: 8.5px; font-weight: 700; line-height: 1.1; margin-top: 2px; }
+
+    /* Panel IoT */
+    .iot-card { background: #f4f9ff; border: 1.5px solid var(--blue-border); border-radius: 18px; padding: 20px; margin-bottom: 20px; }
+    .sensor-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    @media (max-width: 600px) { .sensor-3-grid { grid-template-columns: 1fr; } }
+    .s-box { background: #ffffff; border: 1px solid #bae6fd; border-radius: 10px; padding: 10px; }
+    .s-box span { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
+    .s-box strong { font-size: 13px; color: #0369a1; }
+    .actuator-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .btn-mqtt-cmd {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #7dd3fc;
+      background: #ffffff;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-open-3d {
+      width: 100%;
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Kuisioner */
+    .kuisioner-card { background: #fffdf5; border: 1.5px solid #fcd34d; border-radius: 18px; padding: 20px; }
+    .radio-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .radio-pills label {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Modal */
     .modal-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       background: rgba(0, 0, 0, 0.6);
-      z-index: 100;
+      z-index: 200;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      backdrop-filter: blur(4px);
+      padding: 16px;
     }
     .modal-box {
       background: var(--white);
       border-radius: 20px;
       width: 100%;
-      max-width: 560px;
+      max-width: 720px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 28px;
+      padding: 26px;
       position: relative;
     }
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 18px;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-    .modal-title { font-size: 23px; color: var(--green-dark); margin-bottom: 8px; }
-    .recipe-details-title { font-size: 15px; font-weight: 800; color: var(--green-dark); margin: 14px 0 6px; }
-    .recipe-list { padding-left: 20px; font-size: 14px; color: var(--text-dark); }
-    .recipe-list li { margin-bottom: 5px; }
 
-    footer {
-      background: #122c21;
-      color: #d1fae5;
-      text-align: center;
-      padding: 22px 16px;
-      font-size: 13px;
-    }
+    footer { background: #122c21; color: #d1fae5; text-align: center; padding: 22px 16px; font-size: 13px; }
   </style>
 </head>
 <body>
 
-  <!-- ================= NAVBAR ATAS ================= -->
+  <!-- ================= NAVBAR DINAMIS (PEMBELI / PEDAGANG) ================= -->
   <header>
     <div class="nav-container">
-      <a href="index.html" class="logo">
+      <a onclick="switchToBuyerView()" class="logo">
         <span class="logo-badge">🥚</span>
         <span>BlueDuck SmartCuring</span>
       </a>
 
-      <nav>
+      <!-- Menu Pembeli -->
+      <nav id="buyerNavMenu">
         <ul>
           <li><a href="#tentang">Telur Bebek Biru</a></li>
           <li><a href="#resep">Olahan &amp; Resep</a></li>
           <li><a href="#belanja">Daftar Harga &amp; Beli</a></li>
-          <li><a href="portal-pedagang.html" class="nav-merchant-pill">🔐 Login Pedagang</a></li>
+          <li><a onclick="openMerchantLoginView()" class="nav-merchant-pill">🔐 Login Pedagang</a></li>
         </ul>
       </nav>
 
-      <a href="#belanja" class="btn-cart-nav">
-        🛒 Keranjang <span class="cart-badge-count" id="navCartCount">0</span>
-      </a>
+      <!-- Menu Pedagang (Muncul hanya setelah login berhasil) -->
+      <nav id="merchantNavMenu" style="display: none;">
+        <ul>
+          <li><a href="#secStartPengasinan">Catatan Start</a></li>
+          <li><a href="#secTanggalan">Tanggalan</a></li>
+          <li><a href="#secRiwayat">Riwayat Panen</a></li>
+          <li><a href="#secPemantauan">Pemantauan 3D</a></li>
+        </ul>
+      </nav>
+
+      <!-- Tombol Kanan -->
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="#belanja" class="btn-cart-nav" id="buyerCartBtn">
+          🛒 Keranjang <span class="cart-badge-count" id="navCartCount">0</span>
+        </a>
+        <button class="btn-logout-nav" id="backToBuyerBtn" style="display: none;" onclick="switchToBuyerView()">← Kembali ke Toko Pembeli</button>
+        <button class="btn-logout-nav" id="merchantLogoutBtn" style="display: none;" onclick="logoutMerchant()">Keluar Pedagang →</button>
+      </div>
     </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
-  <section class="hero">
-    <div>
-      <div class="hero-tag">🦆 Telur Bebek Biru Pilihan • Teknologi SmartCuring</div>
-      <h1>Telur Asin Masir &amp; Berminyak dengan Kendali Garam Presisi</h1>
-      <p>
-        Diproduksi dari telur bebek cangkang biru berkualitas tinggi melalui proses pengasinan modern terpantau suhu dan salinitas otomatis—menghasilkan kuning telur jingga pekat, berminyak, dan gurih pas.
-      </p>
-      <div class="hero-actions">
-        <a href="#belanja" class="btn-primary">Pesan Telur Asin Sekarang →</a>
-        <a href="#resep" class="btn-secondary">Lihat Olahan &amp; Resep</a>
+  <!-- ===================================================================== -->
+  <!-- TAMPILAN 1: HALAMAN UTAMA PEMBELI                                     -->
+  <!-- ===================================================================== -->
+  <div id="buyerStoreView">
+    <section class="hero">
+      <div>
+        <div class="hero-tag">🦆 Telur Bebek Biru Pilihan • Teknologi SmartCuring</div>
+        <h1>Telur Asin Masir &amp; Berminyak dengan Kendali Garam Presisi</h1>
+        <p>
+          Diproduksi dari telur bebek cangkang biru berkualitas tinggi melalui proses pengasinan modern terpantau suhu dan salinitas otomatis—menghasilkan kuning telur jingga pekat, berminyak, dan gurih pas.
+        </p>
+        <div class="hero-actions">
+          <a href="#belanja" class="btn-primary">Pesan Telur Asin Sekarang →</a>
+          <a href="#resep" class="btn-secondary">Lihat Olahan &amp; Resep</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-img-card">
+          <img src="bebek-hero.jpg" alt="Telur Bebek Biru BlueDuck SmartCuring" onerror="this.src='telur-biru.jpg'">
+        </div>
+        <div class="floating-egg-badge">
+          <div class="egg-icon-circle"></div>
+          <div>
+            <strong style="display:block; font-size:14px; color:var(--green-dark);">100% Telur Bebek Biru</strong>
+            <span style="font-size:12px; color:var(--text-muted);">Kuning Jingga Masir &amp; Berminyak</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip-wrapper">
+      <div class="feature-strip">
+        <div class="strip-item">
+          <div class="strip-icon">🥚</div>
+          <div><h4>Cangkang Biru Asli</h4><p>Pori-pori seragam menyerap garam merata</p></div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-icon">🌡️</div>
+          <div><h4>Suhu &amp; TDS Terukur</h4><p>Direndam presisi 7 hari di suhu 33°C–40°C</p></div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-icon">🍳</div>
+          <div><h4>Masir &amp; Berminyak</h4><p>Tekstur kuning telur berpasir lembut</p></div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-icon">🌿</div>
+          <div><h4>Garam Grosok Alami</h4><p>Tanpa bahan pengawet kimia tambahan</p></div>
+        </div>
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="hero-img-card">
-        <img src="bebek-hero.jpg" alt="Telur Bebek Biru BlueDuck SmartCuring" onerror="this.src='telur-biru.jpg'">
+    <section class="about-section" id="tentang">
+      <div class="about-grid-imgs">
+        <img src="telur-biru.jpg" alt="Telur Bebek Cangkang Biru Segar">
+        <img src="telur-asin.jpg" alt="Belahan Telur Asin Masir Berminyak">
       </div>
-      <div class="floating-egg-badge">
-        <div class="egg-icon-circle"></div>
-        <div>
-          <strong style="display:block; font-size:14px; color:var(--green-dark);">100% Telur Bebek Biru</strong>
-          <span style="font-size:12px; color:var(--text-muted);">Kuning Jingga Masir &amp; Berminyak</span>
+      <div class="about-text">
+        <div class="section-kicker">KEUNGGULAN PRODUK KAMI</div>
+        <h2>Mengapa Telur Bebek Biru BlueDuck Lebih Gurih &amp; Masir?</h2>
+        <p>Telur bebek cangkang biru memiliki kandungan lemak kuning telur yang lebih tinggi serta struktur pori cangkang yang ideal untuk proses osmosis larutan garam.</p>
+        <ul class="check-list">
+          <li><span>✓</span> Takaran air dan garam grosok ditakar otomatis sesuai jumlah butir</li>
+          <li><span>✓</span> Rasa asin seimbang, tidak menyengat di tenggorokan</li>
+          <li><span>✓</span> Tersedia pilihan grade Jenis A, Jenis B, dan Jenis C per biji</li>
+        </ul>
+        <a href="#belanja" class="btn-primary">Pilih Telur Per Biji</a>
+      </div>
+    </section>
+
+    <section class="recipes-section" id="resep">
+      <div class="section-header-center">
+        <div class="section-kicker">INSPIRASI KULINER NUSANTARA</div>
+        <h2>Olahan &amp; Resep Telur Bebek Asin</h2>
+        <p style="color:var(--text-muted); font-size:14.5px;">Klik tombol resep pada setiap hidangan untuk melihat takaran bumbu dan cara memasaknya.</p>
+      </div>
+
+      <div class="cards-4">
+        <div class="recipe-card">
+          <img src="udang.jpg" alt="Udang Goreng Saus Telur Asin">
+          <div class="recipe-body">
+            <div><h3>Udang Saus Telur Asin</h3><p>Udang renyah berbalut saus kuning telur asin creamy dengan aroma daun kari dan cabai.</p></div>
+            <button class="btn-recipe" onclick="openRecipe('udang')">Lihat Resep Lengkap</button>
+          </div>
         </div>
+        <div class="recipe-card">
+          <img src="botokan.jpg" alt="Botok Pepes Telur Asin">
+          <div class="recipe-body">
+            <div><h3>Botok &amp; Pepes Telur Asin</h3><p>Telur asin mentah dikukus bersama kelapa parut muda, kemangi, dan bumbu rempah.</p></div>
+            <button class="btn-recipe" onclick="openRecipe('botok')">Lihat Resep Lengkap</button>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <img src="nasgor.jpg" alt="Nasi Goreng Kuning Telur Asin">
+          <div class="recipe-body">
+            <div><h3>Nasi Goreng Telur Asin</h3><p>Nasi goreng gurih dengan balutan kuning telur asin masir, udang, dan irisan daun bawang.</p></div>
+            <button class="btn-recipe" onclick="openRecipe('nasgor')">Lihat Resep Lengkap</button>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <img src="pasta.jpg" alt="Spaghetti Creamy Telur Asin">
+          <div class="recipe-body">
+            <div><h3>Pasta Creamy Telur Asin</h3><p>Perpaduan pasta al dente dengan saus kuning telur asin gurih dan taburan keju.</p></div>
+            <button class="btn-recipe" onclick="openRecipe('pasta')">Lihat Resep Lengkap</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAFTAR HARGA & PEMESANAN PER BIJI -->
+    <section class="shop-section" id="belanja">
+      <div class="shop-container">
+        <div class="shop-header">
+          <h2>Daftar Harga &amp; Pemesanan Per Biji</h2>
+          <p>Pilih grade telur asin satuan sesuai selera Anda, lalu atur jumlah butir di keranjang sebelum pesan via WhatsApp.</p>
+        </div>
+
+        <div class="shop-grid">
+          <div class="shop-price-list">
+            <div class="price-item">
+              <div class="price-item-left">
+                <div class="egg-mini"></div>
+                <div class="price-item-info">
+                  <h4>Telur Asin Jenis A (Per Biji)</h4>
+                  <p>Grade Super • Ukuran besar, kuning jingga pekat &amp; sangat masir</p>
+                </div>
+              </div>
+              <div class="price-item-right">
+                <span class="price-value">Rp 5.000 <small>/ biji</small></span>
+                <button class="btn-add-item" onclick="addCartItem('Telur Asin Jenis A', 5000)">+ Tambah</button>
+              </div>
+            </div>
+
+            <div class="price-item">
+              <div class="price-item-left">
+                <div class="egg-mini grade-b"></div>
+                <div class="price-item-info">
+                  <h4>Telur Asin Jenis B (Per Biji)</h4>
+                  <p>Grade Standar • Ukuran sedang, kuning masir &amp; gurih pas</p>
+                </div>
+              </div>
+              <div class="price-item-right">
+                <span class="price-value">Rp 4.000 <small>/ biji</small></span>
+                <button class="btn-add-item" onclick="addCartItem('Telur Asin Jenis B', 4000)">+ Tambah</button>
+              </div>
+            </div>
+
+            <div class="price-item">
+              <div class="price-item-left">
+                <div class="egg-mini grade-c"></div>
+                <div class="price-item-info">
+                  <h4>Telur Asin Jenis C (Per Biji)</h4>
+                  <p>Grade Ekonomis • Ukuran reguler, cocok untuk lauk &amp; olahan masakan</p>
+                </div>
+              </div>
+              <div class="price-item-right">
+                <span class="price-value">Rp 3.000 <small>/ biji</small></span>
+                <button class="btn-add-item" onclick="addCartItem('Telur Asin Jenis C', 3000)">+ Tambah</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cart-card">
+            <h3>🛒 Keranjang Pesanan Anda</h3>
+            <p class="cart-sub">Atur jumlah biji telur yang ingin dipesan menggunakan tombol + dan −</p>
+            <div id="cartItemsList"></div>
+            <div class="form-group">
+              <label>Nama Pemesan</label>
+              <input type="text" id="buyerName" class="form-control" placeholder="Contoh: Ibu Rina / Agmila">
+            </div>
+            <div class="form-group">
+              <label>Alamat Pengiriman / Catatan (Matang / Mentah)</label>
+              <textarea id="buyerAddress" class="form-control" rows="2" placeholder="Contoh: Jl. Ketintang Baru, Surabaya (Pesan matang rebus)"></textarea>
+            </div>
+            <div class="cart-total-box">
+              <span>Total Belanja:</span>
+              <span id="cartTotalPrice">Rp 0</span>
+            </div>
+            <button class="btn-wa-submit" onclick="sendWhatsAppOrder()">📲 Pesan Sekarang via WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAMPILAN 2: GERBANG LOGIN PEDAGANG (PEMBELI TIDAK BISA MASUK)         -->
+  <!-- ===================================================================== -->
+  <section id="merchantLoginView">
+    <div class="login-box">
+      <div class="section-kicker">AKSES TERBATAS KHUSUS MITRA PENGASIN</div>
+      <h2 style="font-size: 28px; color: var(--green-dark); margin-bottom: 6px;">Login Portal Pedagang</h2>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px;">
+        Halaman ini dikunci khusus untuk pedagang pengasin telur. Pembeli silakan kembali ke halaman toko utama.
+      </p>
+
+      <div class="login-error-alert" id="loginErrorBox">
+        ⛔ Akses Ditolak! ID Pedagang atau Kata Sandi salah. Hanya pedagang terdaftar yang dapat membuka panel kontrol alat.
+      </div>
+
+      <form onsubmit="verifyMerchantLogin(event)">
+        <div class="form-group">
+          <label>ID Pedagang Terdaftar *</label>
+          <input type="text" id="merchantIdInput" class="form-control" placeholder="Masukkan ID Pedagang" required>
+        </div>
+        <div class="form-group">
+          <label>Kata Sandi Pedagang *</label>
+          <input type="password" id="merchantPassInput" class="form-control" placeholder="Masukkan Kata Sandi" required>
+        </div>
+        <div class="form-group">
+          <label>Nama Toko / Unit Pengasinan</label>
+          <input type="text" id="merchantStoreInput" class="form-control" value="Mitra Berkah Telur Asin" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 14px;">
+          🔓 Masuk ke Panel Kontrol Pedagang
+        </button>
+      </form>
+
+      <div style="margin-top: 16px; text-align: center;">
+        <button onclick="switchToBuyerView()" style="background:none; border:none; color:var(--green-mid); font-weight:700; font-size:13px; cursor:pointer;">
+          ← Saya Pembeli, Kembali ke Halaman Toko
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- ================= FEATURE STRIP ================= -->
-  <div class="strip-wrapper">
-    <div class="feature-strip">
-      <div class="strip-item">
-        <div class="strip-icon">🥚</div>
-        <div>
-          <h4>Cangkang Biru Asli</h4>
-          <p>Pori-pori seragam menyerap garam merata</p>
+  <!-- ===================================================================== -->
+  <!-- TAMPILAN 3: PANEL KONTROL & MONITORING KHUSUS PEDAGANG                -->
+  <!-- ===================================================================== -->
+  <main id="merchantDashboardView">
+    <div class="dash-header">
+      <div>
+        <div class="section-kicker">PANEL KONTROL PEDAGANG — <span id="activeStoreTitle">MITRA BERKAH TELUR ASIN</span></div>
+        <h1 style="font-size: 29px; color: var(--green-dark);">Panel Kontrol Pengasinan &amp; Live Sensor 3D</h1>
+      </div>
+      <div class="mqtt-pill">
+        <span class="dot-status" id="mqttDot"></span>
+        <span id="mqttStatusText">MQTT: Menghubungkan (broker.emqx.io)...</span>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- KOLOM KIRI -->
+      <div>
+        <div class="card-box" id="secStartPengasinan">
+          <h3>📝 Tambah Catatan Pengasinan</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+            Otomatis menandai tanggal mulai rendam &amp; jadwal angkat panen di kalender serta mengirim takaran ke ESP32.
+          </p>
+
+          <form onsubmit="addBatch(event)">
+            <div class="form-group">
+              <label>Nama Batch / Wadah *</label>
+              <input type="text" id="batchName" class="form-control" placeholder="Contoh: PENGASINAN 3" required>
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label>Tanggal Mulai Pengasinan *</label>
+                <input type="date" id="startDate" class="form-control" value="2026-12-13" required>
+              </div>
+              <div class="form-group">
+                <label>Lama Perendaman *</label>
+                <select id="durationDays" class="form-control">
+                  <option value="7" selected>7 Hari (Standar Presisi)</option>
+                  <option value="10">10 Hari (Asin Pekat)</option>
+                  <option value="14">14 Hari (Ekstra Masir)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Jumlah Telur (Butir) *</label>
+              <input type="number" id="eggCount" class="form-control" value="25" min="1" max="100" oninput="updateAutoCalc()" required>
+            </div>
+
+            <div class="auto-calc-preview" id="calcPreview">
+              <span>💧 Kebutuhan Air: <strong>4,20 Liter</strong></span>
+              <span>🧂 Garam Grosok: <strong>840 gram</strong></span>
+              <span>🌡️ Target Suhu: <strong>33°C – 40°C</strong></span>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">+ Simpan Jadwal ke Kalender &amp; Sinkron 3D</button>
+          </form>
+
+          <h4 id="secRiwayat" style="margin-top: 22px; color: var(--green-dark);">📋 Riwayat &amp; Jadwal Panen Tercatat</h4>
+          <div id="batchListContainer"></div>
         </div>
       </div>
-      <div class="strip-item">
-        <div class="strip-icon">🌡️</div>
-        <div>
-          <h4>Suhu &amp; TDS Terukur</h4>
-          <p>Direndam presisi 7 hari di suhu 33°C–40°C</p>
+
+      <!-- KOLOM KANAN -->
+      <div>
+        <div class="card-box" id="secTanggalan">
+          <div class="cal-header">
+            <button class="cal-nav-btn" onclick="changeMonth(-1)">◀</button>
+            <strong id="calMonthYear" style="color: var(--green-dark);">Desember 2026</strong>
+            <button class="cal-nav-btn" onclick="changeMonth(1)">▶</button>
+          </div>
+          <div class="cal-grid" id="calendarGrid"></div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:12px; font-weight:600;">
+            <span>🔵 Mulai Pengasinan (Rendam)</span>
+            <span>🟢 Jadwal Angkat Telur Asin (Panen)</span>
+          </div>
+        </div>
+
+        <div class="iot-card" id="secPemantauan">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:#0369a1; font-size:15px;">⚡ Panel Kontrol Aktuator IoT &amp; Monitoring 3D</strong>
+            <span style="background:#0284c7; color:#fff; font-size:10.5px; font-weight:700; padding:2px 9px; border-radius:999px;">• LIVE SYNC 3D</span>
+          </div>
+          <p style="font-size:12.5px;">Tersambung ke: <strong id="activeBatchLabel">pengasinan 2 (21 butir)</strong></p>
+
+          <div class="sensor-3-grid">
+            <div class="s-box"><span>TDS GARAM</span><strong id="liveTds">992 ppm (17.3%)</strong></div>
+            <div class="s-box"><span>SUHU LARUTAN</span><strong id="liveTemp">DS18B20 | 33,5 °C</strong></div>
+            <div class="s-box"><span>WATER LEVEL</span><strong id="liveLevel">4,20 L (87%) • RH 69%</strong></div>
+          </div>
+
+          <div class="actuator-controls">
+            <button class="btn-mqtt-cmd" onclick="sendMqttCommand('MIX_START')">🔄 Mulai Aduk Garam</button>
+            <button class="btn-mqtt-cmd" onclick="sendMqttCommand('HEATER_ON')">🔥 Panaskan Air (35°C)</button>
+            <button class="btn-mqtt-cmd" onclick="sendMqttCommand('TRANSFER_BOX')">💧 Alirkan ke Boks</button>
+          </div>
+
+          <button class="btn-open-3d" onclick="open3DMonitoring(activeBatchId)">
+            🚀 Buka Live Sensor Monitoring 3D (Batch Aktif) →
+          </button>
+        </div>
+
+        <div class="kuisioner-card" id="secKuisioner">
+          <h4 style="color:#92400e; margin-bottom:6px;">🥚 Kuisioner Kualitas Hasil Belahan Telur</h4>
+          <form onsubmit="saveEvaluation(event)">
+            <div class="form-group">
+              <label>Pilih Batch yang Dievaluasi:</label>
+              <select id="evalBatchSelect" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label>Warna Kuning Telur:</label>
+              <div class="radio-pills">
+                <label><input type="radio" name="warnaKuning" value="Kuning Pucat"> Kuning Pucat</label>
+                <label><input type="radio" name="warnaKuning" value="Jingga / Orange Pekat" checked> Jingga / Orange Pekat</label>
+                <label><input type="radio" name="warnaKuning" value="Orange Kemerahan"> Orange Kemerahan</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Tekstur Masir:</label>
+              <div class="radio-pills">
+                <label><input type="radio" name="teksturMasir" value="Tidak Masir"> Tidak Masir</label>
+                <label><input type="radio" name="teksturMasir" value="Masir Berpasir"> Masir Berpasir</label>
+                <label><input type="radio" name="teksturMasir" value="Sangat Masir & Berminyak" checked> Sangat Masir &amp; Berminyak</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Tingkat Rasa Asin:</label>
+              <div class="radio-pills">
+                <label><input type="radio" name="rasaAsin" value="Kurang Asin"> Kurang Asin</label>
+                <label><input type="radio" name="rasaAsin" value="Pas & Gurih" checked> Pas &amp; Gurih</label>
+                <label><input type="radio" name="rasaAsin" value="Terlalu Asin"> Terlalu Asin</label>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:14px;">✓ Simpan Evaluasi Kualitas Panen</button>
+          </form>
         </div>
       </div>
-      <div class="strip-item">
-        <div class="strip-icon">🍳</div>
-        <div>
-          <h4>Masir &amp; Berminyak</h4>
-          <p>Tekstur kuning telur berpasir lembut</p>
-        </div>
-      </div>
-      <div class="strip-item">
-        <div class="strip-icon">🌿</div>
-        <div>
-          <h4>Garam Grosok Alami</h4>
-          <p>Tanpa bahan pengawet kimia tambahan</p>
-        </div>
-      </div>
+    </div>
+  </main>
+
+  <!-- ================= MODAL RESEP ================= -->
+  <div class="modal-overlay" id="recipeModal" onclick="if(event.target===this) closeRecipe()">
+    <div class="modal-box" style="max-width:540px;">
+      <button onclick="closeRecipe()" style="position:absolute; top:16px; right:18px; border:none; background:none; font-size:24px; cursor:pointer;">×</button>
+      <h3 id="recipeTitle" style="font-size:22px; color:var(--green-dark); margin-bottom:10px;">Resep</h3>
+      <strong style="color:var(--green-dark);">Bahan Utama:</strong>
+      <ul id="recipeIngredients" style="padding-left:20px; font-size:14px; margin:6px 0 12px;"></ul>
+      <strong style="color:var(--green-dark);">Cara Memasak:</strong>
+      <ol id="recipeSteps" style="padding-left:20px; font-size:14px; margin-top:6px;"></ol>
     </div>
   </div>
 
-  <!-- ================= TENTANG TELUR BEBEK BIRU ================= -->
-  <section class="about-section" id="tentang">
-    <div class="about-grid-imgs">
-      <img src="telur-biru.jpg" alt="Telur Bebek Cangkang Biru Segar">
-      <img src="telur-asin.jpg" alt="Belahan Telur Asin Masir Berminyak">
-    </div>
-
-    <div class="about-text">
-      <div class="section-kicker">KEUNGGULAN PRODUK KAMI</div>
-      <h2>Mengapa Telur Bebek Biru BlueDuck Lebih Gurih &amp; Masir?</h2>
-      <p>
-        Telur bebek cangkang biru memiliki kandungan lemak kuning telur yang lebih tinggi serta struktur pori cangkang yang ideal untuk proses osmosis larutan garam.
-      </p>
-      <ul class="check-list">
-        <li><span>✓</span> Takaran air dan garam grosok ditakar otomatis sesuai jumlah butir</li>
-        <li><span>✓</span> Rasa asin seimbang, tidak menyengat di tenggorokan</li>
-        <li><span>✓</span> Tersedia pilihan grade Jenis A, Jenis B, dan Jenis C per biji</li>
-      </ul>
-      <a href="#belanja" class="btn-primary">Pilih Telur Per Biji</a>
-    </div>
-  </section>
-
-  <!-- ================= OLAHAN & RESEP ================= -->
-  <section class="recipes-section" id="resep">
-    <div class="section-header-center">
-      <div class="section-kicker">INSPIRASI KULINER NUSANTARA</div>
-      <h2>Olahan &amp; Resep Telur Bebek Asin</h2>
-      <p style="color:var(--text-muted); font-size:14.5px;">Klik tombol resep pada setiap hidangan untuk melihat takaran bumbu dan cara memasaknya.</p>
-    </div>
-
-    <div class="cards-4">
-      <div class="recipe-card">
-        <img src="udang.jpg" alt="Udang Goreng Saus Telur Asin">
-        <div class="recipe-body">
-          <div>
-            <h3>Udang Saus Telur Asin</h3>
-            <p>Udang renyah berbalut saus kuning telur asin creamy dengan aroma daun kari dan cabai.</p>
-          </div>
-          <button class="btn-recipe" onclick="openRecipe('udang')">Lihat Resep Lengkap</button>
-        </div>
-      </div>
-
-      <div class="recipe-card">
-        <img src="botokan.jpg" alt="Botok Pepes Telur Asin">
-        <div class="recipe-body">
-          <div>
-            <h3>Botok &amp; Pepes Telur Asin</h3>
-            <p>Telur asin mentah dikukus bersama kelapa parut muda, kemangi, dan bumbu rempah.</p>
-          </div>
-          <button class="btn-recipe" onclick="openRecipe('botok')">Lihat Resep Lengkap</button>
-        </div>
-      </div>
-
-      <div class="recipe-card">
-        <img src="nasgor.jpg" alt="Nasi Goreng Kuning Telur Asin">
-        <div class="recipe-body">
-          <div>
-            <h3>Nasi Goreng Telur Asin</h3>
-            <p>Nasi goreng gurih dengan balutan kuning telur asin masir, udang, dan irisan daun bawang.</p>
-          </div>
-          <button class="btn-recipe" onclick="openRecipe('nasgor')">Lihat Resep Lengkap</button>
-        </div>
-      </div>
-
-      <div class="recipe-card">
-        <img src="pasta.jpg" alt="Spaghetti Creamy Telur Asin">
-        <div class="recipe-body">
-          <div>
-            <h3>Pasta Creamy Telur Asin</h3>
-            <p>Perpaduan pasta al dente dengan saus kuning telur asin gurih dan taburan keju.</p>
-          </div>
-          <button class="btn-recipe" onclick="openRecipe('pasta')">Lihat Resep Lengkap</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= DAFTAR HARGA & PEMESANAN PER BIJI ================= -->
-  <section class="shop-section" id="belanja">
-    <div class="shop-container">
-      <div class="shop-header">
-        <h2>Daftar Harga &amp; Pemesanan Per Biji</h2>
-        <p>Pilih grade telur asin satuan sesuai selera Anda, lalu atur jumlah butir di keranjang sebelum pesan via WhatsApp.</p>
-      </div>
-
-      <div class="shop-grid">
-        <div class="shop-price-list">
-          <!-- JENIS A -->
-          <div class="price-item">
-            <div class="price-item-left">
-              <div class="egg-mini"></div>
-              <div class="price-item-info">
-                <h4>Telur Asin Jenis A (Per Biji)</h4>
-                <p>Grade Super • Ukuran besar, kuning jingga pekat &amp; sangat masir</p>
-              </div>
-            </div>
-            <div class="price-item-right">
-              <span class="price-value">Rp 5.000 <small style="font-weight:600; font-size:12px;">/ biji</small></span>
-              <button class="btn-add-item" onclick="addCartItem('Telur Asin Jenis A', 5000)">+ Tambah</button>
-            </div>
-          </div>
-
-          <!-- JENIS B -->
-          <div class="price-item">
-            <div class="price-item-left">
-              <div class="egg-mini grade-b"></div>
-              <div class="price-item-info">
-                <h4>Telur Asin Jenis B (Per Biji)</h4>
-                <p>Grade Standar • Ukuran sedang, kuning masir &amp; gurih pas</p>
-              </div>
-            </div>
-            <div class="price-item-right">
-              <span class="price-value">Rp 4.000 <small style="font-weight:600; font-size:12px;">/ biji</small></span>
-              <button class="btn-add-item" onclick="addCartItem('Telur Asin Jenis B', 4000)">+ Tambah</button>
-            </div>
-          </div>
-
-          <!-- JENIS C -->
-          <div class="price-item">
-            <div class="price-item-left">
-              <div class="egg-mini grade-c"></div>
-              <div class="price-item-info">
-                <h4>Telur Asin Jenis C (Per Biji)</h4>
-                <p>Grade Ekonomis • Ukuran reguler, cocok untuk lauk &amp; olahan masakan</p>
-              </div>
-            </div>
-            <div class="price-item-right">
-              <span class="price-value">Rp 3.000 <small style="font-weight:600; font-size:12px;">/ biji</small></span>
-              <button class="btn-add-item" onclick="addCartItem('Telur Asin Jenis C', 3000)">+ Tambah</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Keranjang Belanja -->
-        <div class="cart-card">
-          <h3>🛒 Keranjang Pesanan Anda</h3>
-          <p class="cart-sub">Atur jumlah biji telur yang ingin dipesan menggunakan tombol + dan −</p>
-
-          <div id="cartItemsList"></div>
-
-          <div class="form-group">
-            <label>Nama Pemesan</label>
-            <input type="text" id="buyerName" placeholder="Contoh: Ibu Rina / Warung Makan Berkah">
-          </div>
-          <div class="form-group">
-            <label>Alamat Pengiriman / Catatan (Matang / Mentah)</label>
-            <textarea id="buyerAddress" rows="2" placeholder="Contoh: Jl. Ketintang Baru, Surabaya (Pesan matang rebus)"></textarea>
-          </div>
-
-          <div class="cart-total-box">
-            <span>Total Belanja:</span>
-            <span id="cartTotalPrice">Rp 0</span>
-          </div>
-
-          <button class="btn-wa-submit" onclick="sendWhatsAppOrder()">📲 Pesan Sekarang via WhatsApp</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= MODAL POP-UP RESEP ================= -->
-  <div class="modal-overlay" id="recipeModal">
+  <!-- ================= MODAL REKAP GRAFIK SENSOR ================= -->
+  <div class="modal-overlay" id="dataModal" onclick="if(event.target===this) closeDataModal()">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeRecipe()">×</button>
-      <h3 class="modal-title" id="recipeTitle">Resep</h3>
-      <div class="recipe-details-title">Bahan Utama:</div>
-      <ul class="recipe-list" id="recipeIngredients"></ul>
-      <div class="recipe-details-title">Cara Memasak:</div>
-      <ol class="recipe-list" id="recipeSteps"></ol>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="modalBatchTitle" style="font-size:21px; color:var(--green-dark);">Rekap Data Hasil &amp; Grafik</h3>
+        <button onclick="closeDataModal()" style="border:none; background:#fee2e2; color:#b91c1c; padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">Tutup ✕</button>
+      </div>
+      <div style="position:relative; height:280px; width:100%;">
+        <canvas id="modalChartCanvas"></canvas>
+      </div>
     </div>
   </div>
 
@@ -949,152 +1080,306 @@
   </footer>
 
   <script>
+    // ================= KONFIGURASI AKUN PEDAGANG =================
+    const MERCHANT_AUTH = {
+      id: "pedagang@blueduck.id",
+      pass: "blueduck123"
+    };
+
+    // ================= NAVIGASI ANTAR TAMPILAN =================
+    function switchToBuyerView() {
+      document.getElementById("buyerStoreView").style.display = "block";
+      document.getElementById("merchantLoginView").style.display = "none";
+      document.getElementById("merchantDashboardView").style.display = "none";
+
+      document.getElementById("buyerNavMenu").style.display = "block";
+      document.getElementById("buyerCartBtn").style.display = "inline-flex";
+      document.getElementById("merchantNavMenu").style.display = "none";
+      document.getElementById("backToBuyerBtn").style.display = "none";
+      document.getElementById("merchantLogoutBtn").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openMerchantLoginView() {
+      const loggedStore = sessionStorage.getItem("blueduck_merchant_auth");
+      if (loggedStore) {
+        showMerchantDashboard(loggedStore);
+        return;
+      }
+      document.getElementById("buyerStoreView").style.display = "none";
+      document.getElementById("merchantDashboardView").style.display = "none";
+      document.getElementById("merchantLoginView").style.display = "flex";
+
+      document.getElementById("buyerNavMenu").style.display = "none";
+      document.getElementById("buyerCartBtn").style.display = "none";
+      document.getElementById("merchantNavMenu").style.display = "none";
+      document.getElementById("backToBuyerBtn").style.display = "inline-block";
+      document.getElementById("merchantLogoutBtn").style.display = "none";
+      document.getElementById("loginErrorBox").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function verifyMerchantLogin(e) {
+      e.preventDefault();
+      const inputId = document.getElementById("merchantIdInput").value.trim().toLowerCase();
+      const inputPass = document.getElementById("merchantPassInput").value.trim();
+      const storeName = document.getElementById("merchantStoreInput").value.trim() || "Mitra Berkah Telur Asin";
+
+      if (inputId === MERCHANT_AUTH.id && inputPass === MERCHANT_AUTH.pass) {
+        sessionStorage.setItem("blueduck_merchant_auth", storeName);
+        document.getElementById("loginErrorBox").style.display = "none";
+        showMerchantDashboard(storeName);
+      } else {
+        document.getElementById("loginErrorBox").style.display = "block";
+      }
+    }
+
+    function showMerchantDashboard(storeName) {
+      document.getElementById("activeStoreTitle").textContent = storeName.toUpperCase();
+      document.getElementById("buyerStoreView").style.display = "none";
+      document.getElementById("merchantLoginView").style.display = "none";
+      document.getElementById("merchantDashboardView").style.display = "block";
+
+      document.getElementById("buyerNavMenu").style.display = "none";
+      document.getElementById("buyerCartBtn").style.display = "none";
+      document.getElementById("merchantNavMenu").style.display = "block";
+      document.getElementById("backToBuyerBtn").style.display = "inline-block";
+      document.getElementById("merchantLogoutBtn").style.display = "inline-block";
+
+      renderMerchantAll();
+      connectMQTT();
+    }
+
+    function logoutMerchant() {
+      sessionStorage.removeItem("blueduck_merchant_auth");
+      document.getElementById("merchantIdInput").value = "";
+      document.getElementById("merchantPassInput").value = "";
+      switchToBuyerView();
+    }
+
+    // ================= LOGIKA TOKO PEMBELI & RESEP =================
     const recipesData = {
       udang: {
         title: "Udang Goreng Saus Telur Asin",
-        ingredients: [
-          "350 gram udang kupas bersih, lumuri jeruk nipis dan tepung maizena",
-          "3 butir kuning telur asin matang BlueDuck, haluskan",
-          "2 sdm mentega tawar & 3 siung bawang putih cincang",
-          "6 lembar daun kari & 2 buah cabai merah iris",
-          "50 ml susu cair full cream, sedikit gula dan kaldu jamur"
-        ],
-        steps: [
-          "Goreng udang berbalut tepung hingga keemasan, angkat dan tiriskan.",
-          "Lelehkan mentega, tumis bawang putih, daun kari, dan cabai hingga harum.",
-          "Masukkan kuning telur asin yang sudah dihaluskan, aduk hingga berbuih.",
-          "Tuang susu cair, bumbui sedikit gula, lalu masukkan udang dan aduk cepat."
-        ]
+        ingredients: ["350 gr udang kupas", "3 kuning telur asin matang BlueDuck", "2 sdm mentega & 3 bawang putih cincang", "6 daun kari & 2 cabai merah", "50 ml susu cair"],
+        steps: ["Goreng udang berbalut tepung maizena hingga keemasan.", "Tumis mentega, bawang putih, daun kari, dan cabai.", "Masukkan kuning telur asin halus dan susu cair hingga berbuih, masukkan udang."]
       },
       botok: {
         title: "Botok & Pepes Telur Asin",
-        ingredients: [
-          "4 butir telur bebek asin mentah BlueDuck",
-          "1/2 butir kelapa parut agak muda",
-          "1 ikat daun kemangi & 2 buah tomat hijau potong",
-          "Bumbu halus: 5 bawang merah, 3 bawang putih, 2 kemiri, lengkuas, gula & sedikit garam",
-          "Daun pisang dan lidi untuk membungkus"
-        ],
-        steps: [
-          "Campur kelapa parut dengan bumbu halus, irisan tomat, dan daun kemangi.",
-          "Ambil selembar daun pisang, letakkan adonan kelapa lalu pecahkan 1 butir telur asin mentah di tengahnya.",
-          "Bungkus rapi dan semat dengan lidi, lalu kukus selama 35 menit hingga matang."
-        ]
+        ingredients: ["4 telur asin mentah BlueDuck", "1/2 butir kelapa parut muda", "Kemangi, tomat hijau, daun pisang & bumbu halus"],
+        steps: ["Campur kelapa parut dengan bumbu halus dan kemangi.", "Bungkus adonan dengan 1 butir telur asin mentah di tengahnya, kukus 35 menit."]
       },
       nasgor: {
         title: "Nasi Goreng Kuning Telur Asin",
-        ingredients: [
-          "2 piring nasi putih dingin",
-          "2 butir telur asin matang BlueDuck (pisahkan kuning & putihnya)",
-          "100 gram udang atau potongan ayam",
-          "3 siung bawang putih cincang & 1 batang daun bawang"
-        ],
-        steps: [
-          "Haluskan kuning telur asin dengan garpu, potong dadu putih telurnya.",
-          "Tumis bawang putih hingga harum, masukkan udang dan kuning telur asin hingga berbuih.",
-          "Masukkan nasi putih dan potongan putih telur asin, aduk rata dengan api besar."
-        ]
+        ingredients: ["2 piring nasi putih", "2 telur asin matang BlueDuck", "100 gr udang/ayam & bawang putih"],
+        steps: ["Tumis bawang putih, udang, dan kuning telur asin halus hingga berbuih.", "Masukkan nasi putih dan potongan putih telur asin, aduk rata."]
       },
       pasta: {
         title: "Pasta Creamy Saus Telur Asin",
-        ingredients: [
-          "200 gram spaghetti atau fettuccine, rebus al dente",
-          "3 butir kuning telur asin matang BlueDuck, haluskan",
-          "150 ml susu cair & 30 gram keju parmesan parut",
-          "2 sdm mentega, 2 siung bawang putih cincang, dan lada hitam"
-        ],
-        steps: [
-          "Tumis bawang putih dengan mentega hingga wangi.",
-          "Masukkan kuning telur asin halus, aduk hingga berbusa lalu tuang susu cair.",
-          "Tambahkan keju parmesan dan lada hitam, masukkan pasta lalu aduk hingga saus mengental."
-        ]
+        ingredients: ["200 gr spaghetti rebus", "3 kuning telur asin matang", "150 ml susu cair, mentega & keju parmesan"],
+        steps: ["Tumis mentega, bawang putih, dan kuning telur asin.", "Tuang susu cair dan keju, masukkan pasta hingga saus mengental."]
       }
     };
 
     function openRecipe(key) {
       const r = recipesData[key];
-      if (!r) return;
       document.getElementById("recipeTitle").textContent = r.title;
       document.getElementById("recipeIngredients").innerHTML = r.ingredients.map(i => `<li>${i}</li>`).join("");
       document.getElementById("recipeSteps").innerHTML = r.steps.map(s => `<li>${s}</li>`).join("");
       document.getElementById("recipeModal").style.display = "flex";
     }
+    function closeRecipe() { document.getElementById("recipeModal").style.display = "none"; }
 
-    function closeRecipe() {
-      document.getElementById("recipeModal").style.display = "none";
-    }
-
-    // Keranjang Belanja Per Biji
     let cart = [];
-
-    function formatRupiah(n) {
-      return "Rp " + n.toLocaleString("id-ID");
-    }
-
+    function formatRupiah(n) { return "Rp " + n.toLocaleString("id-ID"); }
     function addCartItem(name, price) {
       const found = cart.find(i => i.name === name);
       if (found) found.qty += 1;
       else cart.push({ name, price, qty: 1 });
       renderCart();
     }
-
     function changeQty(idx, delta) {
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       renderCart();
     }
-
     function renderCart() {
       const list = document.getElementById("cartItemsList");
-      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("navCartCount").textContent = totalQty;
-
+      document.getElementById("navCartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
       if (cart.length === 0) {
-        list.innerHTML = `<p style="font-size:13px; color:var(--text-muted); padding:12px 0;">Keranjang masih kosong. Klik "+ Tambah" pada jenis telur di samping.</p>`;
+        list.innerHTML = `<p style="font-size:13px; color:var(--text-muted); padding:10px 0;">Keranjang masih kosong. Klik "+ Tambah" pada jenis telur di samping.</p>`;
         document.getElementById("cartTotalPrice").textContent = "Rp 0";
         return;
       }
-
       let total = 0;
       list.innerHTML = cart.map((item, idx) => {
-        const sub = item.price * item.qty;
-        total += sub;
-        return `
-          <div class="cart-item-row">
-            <div class="cart-item-info">
-              <h4>${item.name}</h4>
-              <p>${formatRupiah(item.price)} / biji</p>
-            </div>
-            <div class="qty-control">
-              <button class="btn-qty" onclick="changeQty(${idx}, -1)">−</button>
-              <span class="qty-val">${item.qty}</span>
-              <button class="btn-qty" onclick="changeQty(${idx}, 1)">+</button>
-            </div>
+        total += item.price * item.qty;
+        return `<div class="cart-item-row">
+          <div><strong style="font-size:14px;">${item.name}</strong><br><span style="font-size:12px; color:var(--text-muted);">${formatRupiah(item.price)} / biji</span></div>
+          <div class="qty-control">
+            <button class="btn-qty" onclick="changeQty(${idx}, -1)">−</button>
+            <strong>${item.qty}</strong>
+            <button class="btn-qty" onclick="changeQty(${idx}, 1)">+</button>
           </div>
-        `;
+        </div>`;
       }).join("");
-
       document.getElementById("cartTotalPrice").textContent = formatRupiah(total);
     }
-
     function sendWhatsAppOrder() {
-      if (cart.length === 0) {
-        alert("Silakan tambahkan minimal 1 biji telur asin ke keranjang.");
-        return;
-      }
+      if (cart.length === 0) { alert("Pilih minimal 1 biji telur asin terlebih dahulu."); return; }
       const nama = document.getElementById("buyerName").value || "Pelanggan";
       const alamat = document.getElementById("buyerAddress").value || "-";
       let total = 0;
-      const rincian = cart.map(i => {
-        total += i.price * i.qty;
-        return `- ${i.name} (${i.qty} biji) = ${formatRupiah(i.price * i.qty)}`;
-      }).join("%0A");
+      const rincian = cart.map(i => { total += i.price * i.qty; return `- ${i.name} (${i.qty} biji) = ${formatRupiah(i.price * i.qty)}`; }).join("%0A");
+      window.open(`https://wa.me/6281234567890?text=Halo BlueDuck SmartCuring, saya pesan:%0A%0A${rincian}%0A%0ATotal: *${formatRupiah(total)}*%0ANama: ${encodeURIComponent(nama)}%0AAlamat: ${encodeURIComponent(alamat)}`, "_blank");
+    }
+    renderCart();
 
-      const pesan = `Halo BlueDuck SmartCuring, saya ingin memesan:%0A%0A${rincian}%0A%0ATotal: *${formatRupiah(total)}*%0ANama: ${encodeURIComponent(nama)}%0AAlamat: ${encodeURIComponent(alamat)}`;
-      window.open(`https://wa.me/6281234567890?text=${pesan}`, "_blank");
+    // ================= LOGIKA PANEL PEDAGANG & 3D =================
+    let batches = JSON.parse(localStorage.getItem("blueduck_batches")) || [
+      { id: 1794547140839, name: "pengasinan 2", eggs: 21, startDate: "2026-12-12", duration: 7, endDate: "2026-12-19", tds: "992 ppm (17.3%)", temp: "33.5°C", level: "87% (4,2 L)", active3D: true, evaluation: null },
+      { id: 1794547140111, name: "PENGASINAN 1", eggs: 25, startDate: "2026-12-01", duration: 7, endDate: "2026-12-08", tds: "985 ppm (16.5%)", temp: "33.1°C", level: "87% (4,2 L)", active3D: false, evaluation: null }
+    ];
+    let activeBatchId = batches[0].id;
+    let viewYear = 2026, viewMonth = 11, modalChart = null;
+
+    function open3DMonitoring(id) {
+      const b = batches.find(item => item.id === id) || batches[0];
+      activeBatchId = b.id;
+      batches.forEach(item => item.active3D = (item.id === b.id));
+      localStorage.setItem("blueduck_batches", JSON.stringify(batches));
+      renderMerchantAll();
+      window.open(`monitoring-biru.html?id=${encodeURIComponent(b.id)}&batch=${encodeURIComponent(b.name)}&start=${encodeURIComponent(b.startDate)}&end=${encodeURIComponent(b.endDate)}&eggs=${encodeURIComponent(b.eggs)}&days=${encodeURIComponent(b.duration)}`, "_blank");
     }
 
-    renderCart();
+    function openDataModal(id) {
+      const b = batches.find(item => item.id === id) || batches[0];
+      document.getElementById("modalBatchTitle").textContent = `Rekap Data & Grafik — ${b.name} (${b.eggs} Butir)`;
+      document.getElementById("dataModal").style.display = "flex";
+      const ctx = document.getElementById("modalChartCanvas").getContext("2d");
+      if (modalChart) modalChart.destroy();
+      modalChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["Hari 1", "Hari 2", "Hari 3", "Hari 4", "Hari 5", "Hari 6", "Hari 7"],
+          datasets: [{ label: "TDS Garam (ppm)", data: [965, 974, 983, 989, 992, 994, 992], borderColor: "#0284c7", fill: true, tension: 0.3 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+    function closeDataModal() { document.getElementById("dataModal").style.display = "none"; }
+
+    function updateAutoCalc() {
+      const n = parseInt(document.getElementById("eggCount").value) || 0;
+      const vol = Math.max(1.5, (5.825 - n * 0.065)).toFixed(2);
+      document.getElementById("calcPreview").innerHTML = `<span>💧 Kebutuhan Air: <strong>${vol.replace('.', ',')} Liter</strong></span><span>🧂 Garam Grosok: <strong>${Math.round(vol * 200)} gram</strong></span><span>🌡️ Target Suhu: <strong>33°C – 40°C</strong></span>`;
+    }
+
+    function addBatch(e) {
+      e.preventDefault();
+      const name = document.getElementById("batchName").value.trim();
+      const startDate = document.getElementById("startDate").value;
+      const duration = parseInt(document.getElementById("durationDays").value);
+      const eggs = parseInt(document.getElementById("eggCount").value);
+      const endObj = new Date(startDate + "T00:00:00");
+      endObj.setDate(endObj.getDate() + duration);
+      const endDate = endObj.toISOString().split("T")[0];
+
+      batches.forEach(b => b.active3D = false);
+      const newId = Date.now();
+      activeBatchId = newId;
+      batches.unshift({ id: newId, name, eggs, startDate, duration, endDate, tds: "990 ppm (17.0%)", temp: "33.5°C", level: "87% (4,2 L)", active3D: true, evaluation: null });
+      localStorage.setItem("blueduck_batches", JSON.stringify(batches));
+      document.getElementById("batchName").value = "";
+      renderMerchantAll();
+    }
+
+    function deleteBatch(id) {
+      if (!confirm("Hapus catatan batch ini?")) return;
+      batches = batches.filter(b => b.id !== id);
+      localStorage.setItem("blueduck_batches", JSON.stringify(batches));
+      renderMerchantAll();
+    }
+
+    function renderMerchantAll() {
+      const active = batches.find(b => b.active3D) || batches[0];
+      if (active) {
+        activeBatchId = active.id;
+        document.getElementById("activeBatchLabel").textContent = `${active.name} (${active.eggs} butir)`;
+      }
+      document.getElementById("batchListContainer").innerHTML = batches.map(b => `
+        <div class="batch-item">
+          <div>
+            <div><strong>${b.name} (${b.eggs} butir)</strong> <span class="badge-done">✓ SELESAI</span> ${b.active3D ? '<span class="badge-3d">• AKTIF 3D</span>' : ''}</div>
+            <div style="font-size:12.5px; margin:4px 0;">🔵 Mulai: ${b.startDate} • 🟢 Panen: ${b.endDate}</div>
+            <div><span class="mini-pill">🧂 ${b.tds}</span> <span class="mini-pill">🌡️ ${b.temp}</span></div>
+            ${b.evaluation ? `<div style="font-size:11.5px; color:#854d0e; margin-top:4px;">🥚 ${b.evaluation.warna} • ${b.evaluation.masir} • ${b.evaluation.asin}</div>` : ''}
+          </div>
+          <div class="batch-actions">
+            <button class="btn-act btn-3d" onclick="open3DMonitoring(${b.id})">🔭 Pantau 3D</button>
+            <button class="btn-act btn-hasil" onclick="openDataModal(${b.id})">📊 Data Hasil</button>
+            <button class="btn-act btn-hapus" onclick="deleteBatch(${b.id})">Hapus</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("evalBatchSelect").innerHTML = batches.map(b => `<option value="${b.id}">${b.name} (${b.eggs} butir)</option>`).join("");
+
+      const bulanNama = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+      document.getElementById("calMonthYear").textContent = `${bulanNama[viewMonth]} ${viewYear}`;
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const totalDays = new Date(viewYear, viewMonth + 1, 0).getDate();
+      let html = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(d => `<div class="cal-day-name">${d}</div>`).join("");
+      for (let i = 0; i < firstDay; i++) html += `<div class="cal-cell empty"></div>`;
+      for (let d = 1; d <= totalDays; d++) {
+        const ds = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const isS = batches.some(b => b.startDate === ds);
+        const isE = batches.some(b => b.endDate === ds);
+        html += `<div class="cal-cell ${isS ? 'start-rendam' : isE ? 'angkat-panen' : ''}"><span>${d}</span>${isS ? '<span class="cal-tag">🔵 Rendam</span>' : isE ? '<span class="cal-tag">🟢 Panen</span>' : ''}</div>`;
+      }
+      document.getElementById("calendarGrid").innerHTML = html;
+    }
+
+    function changeMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderMerchantAll();
+    }
+
+    function saveEvaluation(e) {
+      e.preventDefault();
+      const id = parseInt(document.getElementById("evalBatchSelect").value);
+      const target = batches.find(b => b.id === id);
+      if (target) {
+        target.evaluation = {
+          warna: document.querySelector('input[name="warnaKuning"]:checked').value,
+          masir: document.querySelector('input[name="teksturMasir"]:checked').value,
+          asin: document.querySelector('input[name="rasaAsin"]:checked').value
+        };
+        localStorage.setItem("blueduck_batches", JSON.stringify(batches));
+        renderMerchantAll();
+        alert("Evaluasi kualitas belahan telur tersimpan!");
+      }
+    }
+
+    function connectMQTT() {
+      try {
+        const client = mqtt.connect("wss://broker.emqx.io:8084/mqtt");
+        window.mqttClient = client;
+        client.on("connect", () => {
+          document.getElementById("mqttDot").classList.add("dot-online");
+          document.getElementById("mqttStatusText").textContent = "MQTT: Terhubung (broker.emqx.io)";
+        });
+      } catch (e) {}
+    }
+
+    function sendMqttCommand(cmd) {
+      if (window.mqttClient && window.mqttClient.connected) {
+        window.mqttClient.publish("blueduck/esp32/cmd", JSON.stringify({ command: cmd }));
+      }
+      alert(`Perintah "${cmd}" dikirim ke ESP32.`);
+    }
   </script>
 </body>
 </html>
