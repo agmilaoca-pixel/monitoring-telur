@@ -17,7 +17,7 @@
       --text-sub: #475569;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+   * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: radial-gradient(circle at 50% 45%, #1e3a8a 0%, #0f172a 70%, #090d16 100%);
@@ -987,10 +987,12 @@
       tankGroup.add(egg);
     });
 
-    // --- 3. SINKRONISASI REAL-TIME ESP32 (SLAVE 1 & SLAVE 2) + LAMPU VIA MQTT ---
-    const TOPIC_LAMP    = 'agmilaoca/blueduck/monitoring-biru/lamp';
-    const TOPIC_SLAVE1  = 'agmilaoca/blueduck/monitoring-biru/slave1';
-    const TOPIC_SLAVE2  = 'agmilaoca/blueduck/monitoring-biru/slave2';
+// --- 3. SINKRONISASI REAL-TIME ESP32 SLAVE 3 (EMQX CLOUD) ---
+    const TOPIC_LAMP   = 'telur/control/heater';
+    const TOPIC_SLAVE1 = 'telur/slave/1';
+    const TOPIC_SLAVE2 = 'telur/slave/2';
+    const TOPIC_STATUS = 'telur/slave/status';
+    const TOPIC_LED    = 'telur/slave/led';
     let lampOn = true;
     let currentHumidity = '68.0';
     let mqttClient = null;
@@ -1009,66 +1011,82 @@
       btn.classList.toggle('off', !lampOn);
 
       document.getElementById('roomHumValue').innerText =
-        lampOn ? `KELEMBABAN: ${currentHumidity} % | LAMPU: MENYALA (ON)` : `KELEMBABAN: ${currentHumidity} % | LAMPU: MATI (OFF)`;
+        lampOn
+          ? `KELEMBABAN: ${currentHumidity} % | LAMPU: MENYALA (ON)`
+          : `KELEMBABAN: ${currentHumidity} % | LAMPU: MATI (OFF)`;
     }
 
     function toggleLamp(broadcast = true) {
       applyLampVisual(!lampOn);
       localStorage.setItem('blueduck_lamp_state', lampOn ? 'ON' : 'OFF');
       if (broadcast && mqttClient && mqttClient.connected) {
-        mqttClient.publish(TOPIC_LAMP, lampOn ? 'ON' : 'OFF', { retain: true });
+        mqttClient.publish(TOPIC_LAMP, lampOn ? 'ON' : 'OFF');
       }
     }
 
     try {
-      mqttClient = mqtt.connect('wss://broker.hivemq.com:8884/mqtt', {
-        clientId: 'blueduck_web_' + Math.random().toString(16).slice(2, 10)
+      mqttClient = mqtt.connect('wss://v28c2407.ala.asia-southeast1.emqxsl.com:8084/mqtt', {
+        username: 'Telur-asin',
+        password: 'TELURASIN12345',
+        clientId: 'blueduck_3d_' + Math.random().toString(16).slice(2, 10),
+        clean: true,
+        reconnectPeriod: 5000
       });
 
       mqttClient.on('connect', () => {
-        document.getElementById('mqttText').innerText = 'SYNC';
-        mqttClient.subscribe([TOPIC_LAMP, TOPIC_SLAVE1, TOPIC_SLAVE2]);
+        document.getElementById('mqttText').innerText = 'EMQX OK';
+        mqttClient.subscribe([TOPIC_SLAVE1, TOPIC_SLAVE2, TOPIC_STATUS, TOPIC_LED]);
       });
 
       mqttClient.on('message', (topic, message) => {
-        const payload = message.toString();
+        const payload = message.toString().trim();
 
-        if (topic === TOPIC_LAMP) {
-          const incomingState = payload === 'ON';
-          if (incomingState !== lampOn) {
-            applyLampVisual(incomingState);
-          }
+        if (topic === TOPIC_STATUS) {
+          const isOnline = payload.toLowerCase() === 'online';
+          document.getElementById('mqttText').innerText = isOnline ? 'ESP32 LIVE' : 'ESP32 OFF';
+        } else if (topic === TOPIC_LED) {
+          if (payload.startsWith('LED_NYALA')) applyLampVisual(true);
+          else if (payload.startsWith('LED_MATI')) applyLampVisual(false);
         } else if (topic === TOPIC_SLAVE1 && !isCompleted) {
-          try {
-            const s1 = JSON.parse(payload);
-            liveEspConnected = true;
-            document.getElementById('mqttText').innerText = 'ESP32 LIVE';
-            if (s1.tds !== undefined) {
-              document.getElementById('tdsValue').innerText = `${Math.round(Number(s1.tds)).toLocaleString('id-ID')} ppm`;
-            }
-            if (s1.waterTemp !== undefined) {
-              document.getElementById('waterTempValue').innerText = `${Number(s1.waterTemp).toFixed(1)} °C`;
-            }
-            if (s1.level !== undefined) {
-              const lvl = Math.max(0, Math.min(100, Number(s1.level)));
-              document.getElementById('levelValue').innerText = `${lvl.toFixed(0)} %`;
-              waterMesh.scale.y = Math.max(0.25, lvl / 100);
-            }
-          } catch (err) {}
+          liveEspConnected = true;
+          document.getElementById('mqttText').innerText = 'ESP32 LIVE';
+
+          // Parsing format teks dari STM32/ESP32: SUHU -> 29.0 | GARAM -> 0.0 | WATER -> 1%
+          const mSuhu = payload.match(/SUHU\s*->\s*([\d.]+)/i);
+          const mGaram = payload.match(/GARAM\s*->\s*([\d.]+)/i);
+          const mWater = payload.match(/WATER\s*->\s*([\d.]+)/i);
+
+          if (mSuhu) {
+            document.getElementById('waterTempValue').innerText = `${Number(mSuhu[1]).toFixed(1)} °C`;
+          }
+          if (mGaram) {
+            document.getElementById('tdsValue').innerText = `${mGaram[1]} ppm`;
+          }
+          if (mWater) {
+            const lvl = Math.max(0, Math.min(100, Number(mWater[1])));
+            document.getElementById('levelValue').innerText = `${lvl.toFixed(0)} %`;
+            waterMesh.scale.y = Math.max(0.25, lvl / 100);
+          }
         } else if (topic === TOPIC_SLAVE2 && !isCompleted) {
-          try {
-            const s2 = JSON.parse(payload);
+          if (payload.toUpperCase() === 'NO RESPON') {
+            document.getElementById('roomTempValue').innerText = 'NO RESPON';
+          } else {
             liveEspConnected = true;
             document.getElementById('mqttText').innerText = 'ESP32 LIVE';
-            if (s2.roomTemp !== undefined) {
-              document.getElementById('roomTempValue').innerText = `${Number(s2.roomTemp).toFixed(1)} °C`;
-            }
-            if (s2.humidity !== undefined) {
-              currentHumidity = Number(s2.humidity).toFixed(1);
+            const mSuhu2 = payload.match(/SUHU\s*->\s*([\d.]+)/i);
+            const mRh = payload.match(/(?:RH|HUM|KELEMBABAN)\s*->\s*([\d.]+)/i);
+            if (mSuhu2) document.getElementById('roomTempValue').innerText = `${Number(mSuhu2[1]).toFixed(1)} °C`;
+            if (mRh) {
+              currentHumidity = Number(mRh[1]).toFixed(1);
               applyLampVisual(lampOn);
             }
-          } catch (err) {}
+          }
         }
+      });
+
+      mqttClient.on('error', (err) => {
+        console.warn('MQTT Error:', err);
+        document.getElementById('mqttText').innerText = 'MQTT ERR';
       });
     } catch (e) {
       console.warn('MQTT offline fallback:', e);
