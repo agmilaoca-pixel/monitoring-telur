@@ -192,7 +192,7 @@
       border-radius: 999px;
     }
     .timer-value {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--blue-dark);
       margin: 4px 0;
@@ -430,10 +430,10 @@
   <div class="left-panel" id="panelSensor">
     <div class="sensor-card">
       <div class="card-head">
-        <span class="card-title">WAKTU PENGASINAN</span>
-        <span class="badge-slave" id="dayBadge">HARI 7 / 7</span>
+        <span class="card-title">SISA WAKTU PENGASINAN</span>
+        <span class="badge-slave" id="dayBadge">SISA 7 HARI</span>
       </div>
-      <div class="timer-value" id="timerDisplay">7 Hari 00 Jam 00 Menit 00 Detik</div>
+      <div class="timer-value" id="timerDisplay">Sisa: 6 Hari 23 Jam 59 Menit 59 Detik</div>
       <div class="batch-sub" id="batchMetaText">Batch: Standar 7 Hari Perendaman</div>
       <div class="btn-row">
         <button class="btn-act btn-start" onclick="resetTimerNow()">▶ Mulai Baru</button>
@@ -554,8 +554,8 @@
 
     let batchId = Number(params.get('id') || (savedBatch && savedBatch.id) || 1);
     let batchName = params.get('batch') || (savedBatch && savedBatch.name) || 'PENGASINAN 1';
-    let startDate = params.get('start') || (savedBatch && savedBatch.startDate) || '2026-11-13';
-    let harvestDate = params.get('harvest') || (savedBatch && savedBatch.harvestDate) || '2026-11-20';
+    let startDate = params.get('start') || (savedBatch && savedBatch.startDate) || '2026-12-19';
+    let harvestDate = params.get('harvest') || (savedBatch && savedBatch.harvestDate) || '2026-12-26';
     let durationDays = Number(params.get('duration') || (savedBatch && savedBatch.duration) || 7);
     let eggQty = Number(params.get('qty') || (savedBatch && savedBatch.qty) || 25);
     let batchStatus = params.get('status') || (savedBatch && savedBatch.status) || 'berjalan';
@@ -576,15 +576,15 @@
                          (savedBatch && savedBatch.createdAtTimestamp) ||
                          Date.now();
 
-    const isCompleted = (batchStatus === 'selesai') ||
-                        (matchedBatchObj && matchedBatchObj.status === 'selesai') ||
-                        (getTodayISO() >= harvestDate);
+    let isCompleted = (batchStatus === 'selesai') ||
+                      (matchedBatchObj && matchedBatchObj.status === 'selesai') ||
+                      (getTodayISO() >= harvestDate);
 
     const batchLogs = (matchedBatchObj && matchedBatchObj.sensorLogs) ||
                       (savedBatch && savedBatch.sensorLogs) || [];
 
     function updateTopHeaderStatus() {
-      const doneText = isCompleted ? ' | ✅ SELESAI (7 HARI)' : ' | ⏳ BARU MULAI / BERJALAN';
+      const doneText = isCompleted ? ' | ✅ SELESAI (0 HARI)' : ' | ⏳ BARU MULAI / BERJALAN';
       document.getElementById('topBatchBanner').innerText =
         `● ${batchName} (${eggQty} BUTIR) | MULAI: ${startDate} → PANEN: ${harvestDate}${doneText}`;
       document.getElementById('batchMetaText').innerText =
@@ -722,25 +722,30 @@
       renderChartWithUnits('polyRoom', 'gridRoom', 'dotsRoom', series.roomVals, 0, 39, '°C', '#d97706');
     }
 
+    // HITUNG MUNDUR (COUNTDOWN): 7 HARI -> 0 HARI
     function updateTimer() {
       const badge = document.getElementById('dayBadge');
-      if (isCompleted) {
-        document.getElementById('timerDisplay').innerText = `${durationDays} Hari 00 Jam 00 Menit (SELESAI)`;
-        badge.innerText = `✅ SELESAI (${durationDays}/${durationDays})`;
+      const totalDurationSec = durationDays * 86400;
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - startTimestamp) / 1000));
+      const remainingSec = Math.max(0, totalDurationSec - elapsedSec);
+
+      if (isCompleted || remainingSec <= 0) {
+        document.getElementById('timerDisplay').innerText = `0 Hari 00 Jam 00 Menit 00 Detik (SELESAI)`;
+        badge.innerText = `✅ SELESAI (0 HARI)`;
         badge.className = 'badge-done';
         return;
       }
 
-      const diffSec = Math.max(0, Math.floor((Date.now() - startTimestamp) / 1000));
-      const days = Math.floor(diffSec / 86400);
-      const hours = Math.floor((diffSec % 86400) / 3600);
-      const mins = Math.floor((diffSec % 3600) / 60);
-      const secs = diffSec % 60;
-      const currentDay = Math.min(durationDays, days + 1);
+      const remDays  = Math.floor(remainingSec / 86400);
+      const remHours = Math.floor((remainingSec % 86400) / 3600);
+      const remMins  = Math.floor((remainingSec % 3600) / 60);
+      const remSecs  = remainingSec % 60;
+      const currentDay = Math.min(durationDays, Math.floor(elapsedSec / 86400) + 1);
 
       document.getElementById('timerDisplay').innerText =
-        `${days} Hari ${String(hours).padStart(2, '0')} Jam ${String(mins).padStart(2, '0')} Menit ${String(secs).padStart(2, '0')} Detik`;
-      badge.innerText = `HARI ${currentDay} / ${durationDays}`;
+        `Sisa: ${remDays} Hari ${String(remHours).padStart(2, '0')} Jam ${String(remMins).padStart(2, '0')} Menit ${String(remSecs).padStart(2, '0')} Detik`;
+      badge.innerText = `SISA ${Math.ceil(remainingSec / 86400)} HARI`;
+      badge.className = 'badge-slave';
 
       if (currentDay !== unlockedMaxDay) {
         unlockedMaxDay = currentDay;
@@ -761,12 +766,47 @@
 
     function resetTimerNow() {
       startTimestamp = Date.now();
+      isCompleted = false;
+      batchStatus = 'berjalan';
+
+      const today = getTodayISO();
+      const target = new Date(Date.now() + durationDays * 86400000);
+      const tY = target.getFullYear();
+      const tM = String(target.getMonth() + 1).padStart(2, '0');
+      const tD = String(target.getDate()).padStart(2, '0');
+      startDate = today;
+      harvestDate = `${tY}-${tM}-${tD}`;
+
+      let storedBatches = JSON.parse(localStorage.getItem('blueduck_batches_v1') || '[]');
+      storedBatches = storedBatches.map(b => {
+        if (b.id === batchId || b.name === batchName) {
+          b.startDate = startDate;
+          b.harvestDate = harvestDate;
+          b.createdAtTimestamp = startTimestamp;
+          b.status = 'berjalan';
+        }
+        return b;
+      });
+      localStorage.setItem('blueduck_batches_v1', JSON.stringify(storedBatches));
+
+      if (savedBatch) {
+        savedBatch.startDate = startDate;
+        savedBatch.harvestDate = harvestDate;
+        savedBatch.createdAtTimestamp = startTimestamp;
+        savedBatch.status = 'berjalan';
+        localStorage.setItem('active_monitoring_batch', JSON.stringify(savedBatch));
+      }
+
+      const badge = document.getElementById('dayBadge');
+      badge.className = 'badge-slave';
       unlockedMaxDay = 1;
+      updateTopHeaderStatus();
       selectDayTab(1);
       updateTimer();
     }
 
     function finishBatch() {
+      isCompleted = true;
       let storedBatches = JSON.parse(localStorage.getItem('blueduck_batches_v1') || '[]');
       storedBatches = storedBatches.map(b => {
         if (b.id === batchId || (b.name === batchName && b.startDate === startDate)) {
