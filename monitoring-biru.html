@@ -17,7 +17,7 @@
       --text-sub: #475569;
     }
 
-   * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: radial-gradient(circle at 50% 45%, #1e3a8a 0%, #0f172a 70%, #090d16 100%);
@@ -140,7 +140,6 @@
       pointer-events: auto;
     }
 
-    /* Left Panel Cards */
     .left-panel {
       position: fixed;
       top: 86px;
@@ -232,7 +231,6 @@
       font-weight: 600;
     }
 
-    /* Right Panel Charts */
     .right-panel {
       position: fixed;
       top: 86px;
@@ -301,7 +299,6 @@
       padding-right: 4px;
     }
 
-    /* Camera Bottom View Buttons */
     .cam-controls {
       position: fixed;
       bottom: 20px;
@@ -327,7 +324,6 @@
       cursor: pointer;
     }
 
-    /* TAMPILAN KHUSUS HP & TABLET */
     @media (max-width: 960px) {
       .header-stack {
         top: 10px;
@@ -411,7 +407,6 @@
 
   <div id="canvas3d"></div>
 
-  <!-- Wadah Header Atas Renggang -->
   <div class="header-stack">
     <div class="top-bar">
       <div class="brand-box">
@@ -425,7 +420,6 @@
       </div>
     </div>
 
-    <!-- Bar Tombol Pindah Menu Khusus HP -->
     <div class="mobile-top-switcher">
       <button class="mob-tab-btn active" id="mobBtn3d" onclick="switchMobileView('3d')">🧊 Wadah 3D</button>
       <button class="mob-tab-btn" id="mobBtnSensor" onclick="switchMobileView('sensor')">📟 Data Sensor</button>
@@ -433,7 +427,6 @@
     </div>
   </div>
 
-  <!-- Left Sensor Cards -->
   <div class="left-panel" id="panelSensor">
     <div class="sensor-card">
       <div class="card-head">
@@ -485,7 +478,6 @@
     </div>
   </div>
 
-  <!-- Right Trend Charts -->
   <div class="right-panel" id="panelGrafik">
     <div class="day-tabs" id="dayTabsContainer"></div>
 
@@ -529,7 +521,6 @@
     </div>
   </div>
 
-  <!-- Bottom Camera Controls -->
   <div class="cam-controls" id="camControls">
     <button class="cam-btn" onclick="setCamView('top')">Top</button>
     <button class="cam-btn" onclick="setCamView('front')">Front</button>
@@ -557,7 +548,6 @@
       document.getElementById('mobBtnGrafik').classList.toggle('active', mode === 'grafik');
     }
 
-    // --- 1. SINKRONISASI DATA, WAKTU START 0, & KURVA GRAFIK SUMBU Y DARI 0 ---
     const params = new URLSearchParams(window.location.search);
     const savedBatch = JSON.parse(localStorage.getItem('active_monitoring_batch') || 'null');
     let allBatches = JSON.parse(localStorage.getItem('blueduck_batches_v1') || '[]');
@@ -606,7 +596,6 @@
       const leftX = 48, rightX = 272, topY = 14, bottomY = 68;
       const stepX = (rightX - leftX) / (values.length - 1);
 
-      // Skala Y dimulai dari 0 hingga maxVal dibagi 4 tingkat merata
       const yLevels = [0, 1, 2, 3].map(step => {
         const ratio = step / 3;
         const val = Math.round(minVal + (maxVal - minVal) * ratio);
@@ -859,7 +848,6 @@
     lidMesh.position.y = 1.55;
     tankGroup.add(lidMesh);
 
-    // Bohlam Lampu Kuning
     const bulbGeo = new THREE.SphereGeometry(0.26, 24, 24);
     const bulbMat = new THREE.MeshStandardMaterial({
       color: 0xfef08a,
@@ -880,7 +868,6 @@
     glowMesh.position.set(0, 1.25, 0);
     tankGroup.add(glowMesh);
 
-    // A. Sensor DHT22 Putih Berventilasi
     const dhtGroup = new THREE.Group();
     dhtGroup.position.set(0.0, 1.62, 0.05);
     const standMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
@@ -907,7 +894,6 @@
     }
     tankGroup.add(dhtGroup);
 
-    // B. Water Level Sensor Funduino Merah
     const wlGroup = new THREE.Group();
     wlGroup.position.set(1.48, 0.56, -0.25);
     wlGroup.rotation.y = -Math.PI / 2;
@@ -930,7 +916,6 @@
     }
     tankGroup.add(wlGroup);
 
-    // C. Probe TDS 2-Prong
     const tdsGroup = new THREE.Group();
     const tdsX = 0.82, tdsZ = 0.72;
     const cableMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 });
@@ -953,7 +938,6 @@
     tdsGroup.add(tdsInnerCable);
     tankGroup.add(tdsGroup);
 
-    // D. Sensor Suhu DS18B20 Waterproof
     const dsGroup = new THREE.Group();
     const dsX = -0.82, dsZ = 0.45;
     const dsCableIn = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 1.15, 14), cableMat);
@@ -965,7 +949,6 @@
     dsGroup.add(dsSteelTip);
     tankGroup.add(dsGroup);
 
-    // E. Telur Bebek Biru
     const eggGeo = new THREE.SphereGeometry(0.38, 24, 24);
     eggGeo.scale(1, 1.22, 1);
     const eggMat = new THREE.MeshStandardMaterial({
@@ -987,7 +970,7 @@
       tankGroup.add(egg);
     });
 
-// --- 3. SINKRONISASI REAL-TIME ESP32 SLAVE 3 (EMQX CLOUD) ---
+    // --- 3. SINKRONISASI REAL-TIME ESP32 SLAVE 3 (EMQX CLOUD) ---
     const TOPIC_LAMP   = 'telur/control/heater';
     const TOPIC_SLAVE1 = 'telur/slave/1';
     const TOPIC_SLAVE2 = 'telur/slave/2';
@@ -1020,7 +1003,7 @@
       applyLampVisual(!lampOn);
       localStorage.setItem('blueduck_lamp_state', lampOn ? 'ON' : 'OFF');
       if (broadcast && mqttClient && mqttClient.connected) {
-        mqttClient.publish(TOPIC_LAMP, lampOn ? 'ON' : 'OFF');
+        mqttClient.publish(TOPIC_LAMP, lampOn ? 'ON' : 'OFF', { retain: true });
       }
     }
 
@@ -1035,13 +1018,16 @@
 
       mqttClient.on('connect', () => {
         document.getElementById('mqttText').innerText = 'EMQX OK';
-        mqttClient.subscribe([TOPIC_SLAVE1, TOPIC_SLAVE2, TOPIC_STATUS, TOPIC_LED]);
+        mqttClient.subscribe([TOPIC_LAMP, TOPIC_SLAVE1, TOPIC_SLAVE2, TOPIC_STATUS, TOPIC_LED]);
       });
 
       mqttClient.on('message', (topic, message) => {
         const payload = message.toString().trim();
 
-        if (topic === TOPIC_STATUS) {
+        if (topic === TOPIC_LAMP) {
+          const isOn = payload.toUpperCase() === 'ON';
+          if (isOn !== lampOn) applyLampVisual(isOn);
+        } else if (topic === TOPIC_STATUS) {
           const isOnline = payload.toLowerCase() === 'online';
           document.getElementById('mqttText').innerText = isOnline ? 'ESP32 LIVE' : 'ESP32 OFF';
         } else if (topic === TOPIC_LED) {
@@ -1051,7 +1037,6 @@
           liveEspConnected = true;
           document.getElementById('mqttText').innerText = 'ESP32 LIVE';
 
-          // Parsing format teks dari STM32/ESP32: SUHU -> 29.0 | GARAM -> 0.0 | WATER -> 1%
           const mSuhu = payload.match(/SUHU\s*->\s*([\d.]+)/i);
           const mGaram = payload.match(/GARAM\s*->\s*([\d.]+)/i);
           const mWater = payload.match(/WATER\s*->\s*([\d.]+)/i);
